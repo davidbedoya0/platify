@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(grep -E 'VITE_SUPABASE' /Users/davidbedoya0/Documents/Repositorios/FinanceProject/.env*)",
+      "Bash(SUPABASE_URL=\"https://edsoqsfseddoofynnpdw.supabase.co\")",
+      "Bash(SUPABASE_KEY=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkc29xc2ZzZWRkb29meW5ucGR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwODc4MTYsImV4cCI6MjA4ODY2MzgxNn0.qZhF1YG7m7PweezEMQB5hLnjgz8vbEmelmqpxk0ykv8\")",
+      "Bash(__NEW_LINE_2921d250c8b0b427__ python3 -c \":*)",
+      "Bash(__NEW_LINE_842b4ff50128f5d0__ python3 -c \":*)",
+      "Bash(__NEW_LINE_ac1e69501f8efc14__ python3 -c \":*)",
+      "Bash(ls -la /Users/davidbedoya0/Documents/Repositorios/FinanceProject/*.md)",
+      "Bash(grep -r \"CREATE TABLE.*personas\\\\|personas.*TABLE\" /Users/davidbedoya0/Documents/Repositorios/FinanceProject/src --include=*.js --include=*.jsx)",
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(node -e \":*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(xargs kill:*)",
+      "Bash(npx vite:*)",
+      "Bash(grep -E \"\\\\.\\(jsx?|tsx?\\)$\")"
+    ]
+  }
+}

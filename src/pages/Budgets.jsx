@@ -1,0 +1,214 @@
+import { useState, useEffect, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Plus, Calculator, ArrowLeft, ChevronRight, Star, Copy } from 'lucide-react'
+import EmptyState from '../components/EmptyState'
+import BudgetsOverview from '../components/BudgetsOverview'
+import { useToast } from '../components/Toast'
+import { getBudgets, createBudget, getBudgetItems, setBudgetPrincipal } from '../lib/supabase'
+import { formatCurrency, formatMonth, currentMonthStart, cn } from '../lib/utils'
+
+export default function Budgets() {
+  const navigate = useNavigate()
+  const { showToast } = useToast()
+  const [budgets, setBudgets] = useState([])
+  const [budgetItems, setBudgetItems] = useState({})
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => { loadData() }, [])
+
+  async function loadData() {
+    setLoading(true)
+    const { data } = await getBudgets()
+    const bs = data || []
+    setBudgets(bs)
+
+    // Cargar items de cada presupuesto para calcular totales
+    const allItems = {}
+    await Promise.all(bs.map(async (b) => {
+      const { data: items } = await getBudgetItems(b.id)
+      allItems[b.id] = items || []
+    }))
+    setBudgetItems(allItems)
+    setLoading(false)
+  }
+
+  // Agrupar presupuestos por mes
+  const monthGroups = useMemo(() => {
+    const groups = {}
+    budgets.forEach(b => {
+      if (!groups[b.month]) groups[b.month] = []
+      groups[b.month].push(b)
+    })
+    // Ordenar meses descendente y dentro de cada mes: principal primero
+    return Object.entries(groups)
+      .sort(([a], [b]) => b.localeCompare(a))
+      .map(([month, items]) => ({
+        month,
+        budgets: items.sort((a, b) => (b.is_principal ? 1 : 0) - (a.is_principal ? 1 : 0)),
+      }))
+  }, [budgets])
+
+  async function handleCreateCurrent() {
+    const month = currentMonthStart()
+    const hasForMonth = budgets.some(b => b.month === month)
+    await createBudget({
+      month,
+      name: hasForMonth ? 'Alternativo' : 'Principal',
+      is_principal: !hasForMonth,
+    })
+    showToast('Presupuesto creado')
+    loadData()
+  }
+
+  async function handleCreateForMonth(month) {
+    await createBudget({
+      month,
+      name: 'Alternativo',
+      is_principal: false,
+    })
+    showToast('Presupuesto alternativo creado')
+    loadData()
+  }
+
+  async function handleSetPrincipal(budgetId, month) {
+    await setBudgetPrincipal(budgetId, month)
+    showToast('Presupuesto marcado como principal')
+    loadData()
+  }
+
+  function getBudgetSummary(budgetId) {
+    const items = budgetItems[budgetId] || []
+    const income = items.filter(i => i.type === 'income').reduce((s, i) => s + Number(i.amount), 0)
+    const expense = items.filter(i => i.type !== 'income').reduce((s, i) => s + Number(i.amount), 0)
+    const count = items.length
+    return { income, expense, balance: income - expense, count }
+  }
+
+  return (
+    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
+      <div className="flex items-center gap-3">
+        <button onClick={() => navigate('/more')} className="text-dark-400 hover:text-dark-200 lg:hidden"><ArrowLeft size={18} /></button>
+        <h1 className="text-xl font-bold flex-1">Presupuestos</h1>
+        <button onClick={handleCreateCurrent} className="p-2 bg-plat-500 rounded-xl text-dark-900"><Plus size={20} /></button>
+      </div>
+
+      {budgets.length > 0 ? (
+        <>
+          {/* Overview con analytics (solo principales) */}
+          <BudgetsOverview budgets={budgets} budgetItems={budgetItems} />
+
+          {/* Lista de presupuestos agrupados por mes */}
+          <div className="space-y-6">
+            {monthGroups.map(({ month, budgets: monthBudgets }) => (
+              <div key={month}>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-sm font-semibold text-dark-300">{formatMonth(month)}</h2>
+                  <button
+                    onClick={() => handleCreateForMonth(month)}
+                    className="text-[10px] text-dark-500 hover:text-plat-500 flex items-center gap-1 transition-colors"
+                    title="Crear presupuesto alternativo"
+                  >
+                    <Copy size={12} /> Alternativo
+                  </button>
+                </div>
+
+                <div className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+                  {monthBudgets.map(b => {
+                    const summary = getBudgetSummary(b.id)
+                    const pct = summary.income > 0 ? Math.round((summary.expense / summary.income) * 100) : 0
+                    return (
+                      <div
+                        key={b.id}
+                        className="glass-card p-4 text-left hover:bg-dark-700/30 transition-colors"
+                      >
+                        {/* Header con nombre + acciones */}
+                        <div className="flex items-center gap-2 mb-3">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              if (!b.is_principal) handleSetPrincipal(b.id, b.month)
+                            }}
+                            className={cn(
+                              'shrink-0 transition-colors',
+                              b.is_principal
+                                ? 'text-plat-500'
+                                : 'text-dark-600 hover:text-plat-400'
+                            )}
+                            title={b.is_principal ? 'Principal' : 'Marcar como principal'}
+                          >
+                            <Star size={16} fill={b.is_principal ? 'currentColor' : 'none'} />
+                          </button>
+                          <button
+                            onClick={() => navigate(`/budgets/${b.id}`)}
+                            className="flex-1 min-w-0 text-left"
+                          >
+                            <div className="flex items-center gap-2">
+                              <p className="text-sm font-semibold text-dark-100 truncate">{b.name}</p>
+                              {b.is_principal && (
+                                <span className="text-[9px] px-1.5 py-0.5 bg-plat-500/15 text-plat-500 rounded-full font-medium shrink-0">
+                                  Principal
+                                </span>
+                              )}
+                            </div>
+                          </button>
+                          <button
+                            onClick={() => navigate(`/budgets/${b.id}`)}
+                            className="shrink-0 text-dark-600"
+                          >
+                            <ChevronRight size={16} />
+                          </button>
+                        </div>
+
+                        {/* Resumen */}
+                        <button
+                          onClick={() => navigate(`/budgets/${b.id}`)}
+                          className="w-full text-left"
+                        >
+                          <div className="grid grid-cols-3 gap-2 text-center text-xs mb-3">
+                            <div>
+                              <p className="text-dark-500">Ingresos</p>
+                              <p className="mono text-emerald">{formatCurrency(summary.income)}</p>
+                            </div>
+                            <div>
+                              <p className="text-dark-500">Gastos</p>
+                              <p className="mono text-danger">{formatCurrency(summary.expense)}</p>
+                            </div>
+                            <div>
+                              <p className="text-dark-500">Balance</p>
+                              <p className={cn('mono', summary.balance >= 0 ? 'text-emerald' : 'text-danger')}>
+                                {formatCurrency(summary.balance)}
+                              </p>
+                            </div>
+                          </div>
+                          {summary.income > 0 && (
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[10px]">
+                                <span className="text-dark-500">{summary.count} líneas</span>
+                                <span className={cn('mono', pct > 100 ? 'text-danger' : 'text-dark-400')}>{pct}% del ingreso</span>
+                              </div>
+                              <div className="h-1.5 bg-dark-700/50 rounded-full overflow-hidden">
+                                <div
+                                  className={cn('h-full rounded-full transition-all', pct >= 100 ? 'bg-danger' : pct >= 80 ? 'bg-warning' : 'bg-emerald')}
+                                  style={{ width: `${Math.min(pct, 100)}%` }}
+                                />
+                              </div>
+                            </div>
+                          )}
+                          {b.notes && <p className="text-[10px] text-dark-500 mt-2">{b.notes}</p>}
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        !loading && (
+          <EmptyState icon={Calculator} title="Sin presupuestos" description="Crea tu presupuesto mensual para planificar tus finanzas" actionLabel="Crear presupuesto" onAction={handleCreateCurrent} />
+        )
+      )}
+    </div>
+  )
+}
