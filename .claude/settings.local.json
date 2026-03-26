@@ -16,7 +16,11 @@
       "mcp__Claude_Preview__preview_start",
       "Bash(xargs kill:*)",
       "Bash(npx vite:*)",
-      "Bash(grep -E \"\\\\.\\(jsx?|tsx?\\)$\")"
+      "Bash(grep -E \"\\\\.\\(jsx?|tsx?\\)$\")",
+      "Bash(npm list:*)",
+      "Bash(node /Users/davidbedoya0/Documents/Repositorios/FinanceProject/docs/generate-docs.js)",
+      "Bash(node /Users/davidbedoya0/Documents/Repositorios/FinanceProject/docs/generate-docs.cjs)",
+      "Bash(pip3 install:*)"
     ]
   }
 }
