@@ -49,13 +49,13 @@ export default function PersonaSearchInput({ personas = [], selectedId, onChange
 
   return (
     <div ref={wrapperRef} className="relative">
-      {label && <label className="block text-sm text-dark-400 mb-1.5">{label}</label>}
+      {label && <label className="text-xs text-surface-400 font-medium block mb-1.5">{label}</label>}
 
       {selected ? (
-        <div className="flex items-center gap-2 w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3">
+        <div className="flex items-center gap-2 w-full bg-surface-800 border border-white/[0.06] rounded-xl px-4 py-3">
           <span className="text-sm">{selected.icon || '👤'}</span>
-          <span className="text-sm text-dark-100 flex-1">{selected.name}</span>
-          <button type="button" onClick={handleClear} className="p-0.5 text-dark-500 hover:text-dark-300">
+          <span className="text-sm text-surface-100 flex-1">{selected.name}</span>
+          <button type="button" onClick={handleClear} className="p-0.5 text-surface-500 hover:text-surface-300 cursor-pointer">
             <X size={14} />
           </button>
         </div>
@@ -66,21 +66,21 @@ export default function PersonaSearchInput({ personas = [], selectedId, onChange
           onChange={e => { setQuery(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
           placeholder="Buscar o crear persona..."
-          className="w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500"
+          className="input w-full"
         />
       )}
 
       {open && !selected && (
-        <div className="absolute z-50 left-0 right-0 mt-1 bg-dark-800 border border-dark-700 rounded-xl overflow-hidden shadow-lg max-h-48 overflow-y-auto">
+        <div className="absolute z-50 left-0 right-0 mt-1 bg-surface-800 border border-white/[0.06] rounded-xl overflow-hidden shadow-lg max-h-48 overflow-y-auto">
           {filtered.map(p => (
             <button
               key={p.id}
               type="button"
               onClick={() => handleSelect(p)}
-              className="w-full px-4 py-2.5 flex items-center gap-2 text-left hover:bg-dark-700/50 transition-colors"
+              className="w-full px-4 py-2.5 flex items-center gap-2 text-left hover:bg-surface-700/50 transition-colors cursor-pointer"
             >
               <span className="text-sm">{p.icon || '👤'}</span>
-              <span className="text-sm text-dark-100">{p.name}</span>
+              <span className="text-sm text-surface-100">{p.name}</span>
             </button>
           ))}
 
@@ -88,7 +88,7 @@ export default function PersonaSearchInput({ personas = [], selectedId, onChange
             <button
               type="button"
               onClick={handleCreate}
-              className="w-full px-4 py-2.5 flex items-center gap-2 text-left hover:bg-plat-500/10 border-t border-dark-700/50 text-plat-500"
+              className="w-full px-4 py-2.5 flex items-center gap-2 text-left hover:bg-brand-500/10 border-t border-white/[0.06] text-brand-500 cursor-pointer"
             >
               <Plus size={14} />
               <span className="text-sm">Agregar "{query.trim()}"</span>
@@ -96,7 +96,7 @@ export default function PersonaSearchInput({ personas = [], selectedId, onChange
           )}
 
           {filtered.length === 0 && (!query.trim() || exactMatch) && (
-            <div className="px-4 py-3 text-xs text-dark-500 text-center">
+            <div className="px-4 py-3 text-xs text-surface-500 text-center">
               {query.trim() ? 'Ya existe esta persona' : 'No hay personas registradas'}
             </div>
           )}

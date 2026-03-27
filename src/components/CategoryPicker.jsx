@@ -11,14 +11,14 @@ export default function CategoryPicker({ categories = [], selectedId, onSelect, 
           key={cat.id}
           onClick={() => onSelect(cat.id)}
           className={cn(
-            'flex flex-col items-center gap-1 p-3 rounded-xl border transition-all text-center',
+            'flex flex-col items-center gap-1 p-3 rounded-xl border transition-all text-center cursor-pointer',
             selectedId === cat.id
-              ? 'border-plat-500 bg-plat-500/10 ring-1 ring-plat-500'
-              : 'border-dark-700/50 bg-dark-800/50 hover:border-dark-600'
+              ? 'border-brand-500 bg-brand-500/10 ring-1 ring-brand-500'
+              : 'border-white/[0.06] bg-surface-800/50 hover:border-white/[0.08]'
           )}
         >
           <span className="text-xl">{cat.icon}</span>
-          <span className="text-[11px] text-dark-300 leading-tight">{cat.name}</span>
+          <span className="text-[11px] text-surface-400 leading-tight">{cat.name}</span>
         </button>
       ))}
     </div>

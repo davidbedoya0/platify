@@ -29,10 +29,8 @@ export default function BudgetItemPicker({ date, selectedId, onSelect, transacti
     })
   }, [month, transactionType])
 
-  if (loading) return <p className="text-xs text-dark-500 py-1">Cargando presupuesto...</p>
+  if (loading) return <p className="text-xs text-surface-500 py-1">Cargando presupuesto...</p>
   if (items.length === 0) return null
-
-  const inputClass = 'w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500 appearance-none'
 
   // Agrupar por tipo
   const grouped = {}
@@ -43,11 +41,11 @@ export default function BudgetItemPicker({ date, selectedId, onSelect, transacti
 
   return (
     <div>
-      <label className="block text-sm text-dark-400 mb-1.5">Asociar a presupuesto (opcional)</label>
+      <label className="text-xs text-surface-400 font-medium block mb-1.5">Asociar a presupuesto (opcional)</label>
       <select
         value={selectedId || ''}
         onChange={e => onSelect(e.target.value || null)}
-        className={inputClass}
+        className="input w-full appearance-none cursor-pointer"
       >
         <option value="">Sin asociar</option>
         {Object.entries(grouped).map(([type, typeItems]) => (

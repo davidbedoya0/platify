@@ -20,7 +20,16 @@
       "Bash(npm list:*)",
       "Bash(node /Users/davidbedoya0/Documents/Repositorios/FinanceProject/docs/generate-docs.js)",
       "Bash(node /Users/davidbedoya0/Documents/Repositorios/FinanceProject/docs/generate-docs.cjs)",
-      "Bash(pip3 install:*)"
+      "Bash(pip3 install:*)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech SaaS dashboard dark premium finance\" --design-system --persist -p \"Platify\")",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech dark dashboard premium\" --domain color -n 5)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"dashboard chart data visualization\" --domain chart -n 5)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech dashboard layout sidebar\" --stack react)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech SaaS dashboard premium dark linear mercury modern\" --design-system --persist -p \"Platify v2\" -f markdown)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech landing hero saas pricing\" --domain landing -n 5)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"premium modern clean geometric\" --domain style -n 5)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"premium elegant modern tech\" --domain typography -n 5)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"animation loading micro-interaction z-index keyboard\" --domain ux -n 10)"
     ]
   }
 }

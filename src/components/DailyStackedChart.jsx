@@ -4,10 +4,11 @@ import { formatCurrency, formatCompact } from '../lib/utils'
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="glass-card px-3 py-2 text-xs">
-      <p className="text-dark-400 font-semibold mb-1">Día {label}</p>
+    <div className="bg-bg-overlay border border-border-default rounded-xl px-3 py-2.5 text-xs shadow-xl shadow-black/40">
+      <p className="text-text-secondary font-semibold mb-1.5">Día {label}</p>
       {payload.filter(p => p.value > 0).map((p, i) => (
-        <p key={i} style={{ color: p.color }}>
+        <p key={i} className="flex items-center gap-1.5 py-0.5" style={{ color: p.color }}>
+          <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: p.color }} />
           {p.name}: <span className="mono">{formatCurrency(p.value)}</span>
         </p>
       ))}
@@ -26,21 +27,21 @@ export default function DailyStackedChart({ data = [], categoryKeys = [] }) {
             dataKey="day"
             tickLine={false}
             axisLine={false}
-            tick={{ fill: '#64748b', fontSize: 10 }}
+            tick={{ fill: '#6b7280', fontSize: 10 }}
             interval={Math.ceil(data.length / 12)}
           />
           <YAxis
             hide={false}
             tickLine={false}
             axisLine={false}
-            tick={{ fill: '#64748b', fontSize: 10 }}
+            tick={{ fill: '#6b7280', fontSize: 10 }}
             tickFormatter={formatCompact}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(148, 163, 184, 0.05)' }} />
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
           <Legend
-            wrapperStyle={{ fontSize: 11, color: '#94a3b8' }}
+            wrapperStyle={{ fontSize: 11, color: '#9ca3af' }}
             iconType="circle"
-            iconSize={8}
+            iconSize={7}
           />
           {categoryKeys.map(cat => (
             <Bar

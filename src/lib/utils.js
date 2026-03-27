@@ -106,10 +106,16 @@ export function getTransactionSign(type) {
 }
 
 export function getTransactionColor(type) {
-  if (type === 'income') return 'text-emerald'
-  if (type === 'expense') return 'text-danger'
-  return 'text-info'
+  if (type === 'income') return 'text-income'
+  if (type === 'expense') return 'text-expense'
+  return 'text-transfer'
 }
+
+export const COLOR_LIST = [
+  '#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6',
+  '#ec4899', '#06b6d4', '#f97316', '#14b8a6', '#6366f1',
+  '#a855f7', '#e11d48', '#0ea5e9', '#84cc16', '#d946ef',
+]
 
 // Obtener primer y último día del mes
 export function getMonthRange(date) {

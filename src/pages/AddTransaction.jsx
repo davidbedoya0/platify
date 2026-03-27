@@ -63,7 +63,6 @@ export default function AddTransaction() {
       if (tab === 'transfer') {
         if (!accountId || !toAccountId) { setSaving(false); return }
         await createTransfer(accountId, toAccountId, Number(amount), description || null, date)
-        // Recalcular para ambas cuentas si tienen actualizaciones de balance
         await Promise.all([
           recalculateUnidentified(accountId),
           recalculateUnidentified(toAccountId),
@@ -81,13 +80,12 @@ export default function AddTransaction() {
           budget_item_id: budgetItemId || null,
         }
         await createTransaction(payload)
-        // Recalcular gastos no identificados si la cuenta tiene actualizaciones de balance
         if (accountId) {
           await recalculateUnidentified(accountId)
         }
       }
       showToast(tab === 'expense' ? 'Gasto registrado' : tab === 'income' ? 'Ingreso registrado' : 'Transferencia registrada')
-      navigate('/')
+      navigate('/app')
     } catch {
       showToast('Error al guardar', 'error')
     }
@@ -95,18 +93,18 @@ export default function AddTransaction() {
   }
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-xl mx-auto">
-      <h1 className="text-xl font-bold mb-4">Registrar</h1>
+    <div className="px-4 lg:px-8 py-6 max-w-xl mx-auto">
+      <h1 className="text-xl font-semibold text-surface-50 mb-5">Registrar</h1>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-dark-800 rounded-xl p-1 mb-6">
+      <div className="flex gap-1 bg-surface-800 border border-white/[0.06] rounded-lg p-1 mb-6">
         {TABS.map(t => (
           <button
             key={t.key}
             onClick={() => { setTab(t.key); setCategoryId(null) }}
             className={cn(
-              'flex-1 py-2 text-sm rounded-lg transition-colors',
-              tab === t.key ? 'bg-dark-700 text-dark-100 font-semibold' : 'text-dark-500'
+              'flex-1 py-2 text-sm rounded-md transition-colors cursor-pointer',
+              tab === t.key ? 'bg-surface-600 text-surface-50 font-semibold' : 'text-surface-400 hover:text-surface-200'
             )}
           >
             {t.label}
@@ -115,9 +113,9 @@ export default function AddTransaction() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Monto */}
+        {/* Amount */}
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Monto</label>
+          <label className="block text-xs text-surface-400 font-medium mb-1.5">Monto</label>
           <input
             ref={amountRef}
             type="number"
@@ -125,100 +123,76 @@ export default function AddTransaction() {
             value={amount}
             onChange={e => setAmount(e.target.value)}
             placeholder="0"
-            className="w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-4 text-2xl mono text-dark-100 text-center focus:outline-none focus:border-plat-500"
+            className="input text-2xl mono text-center py-4"
           />
         </div>
 
-        {/* Categoría (solo para gasto/ingreso) */}
+        {/* Category */}
         {tab !== 'transfer' && (
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Categoría</label>
-            <CategoryPicker
-              categories={categories}
-              selectedId={categoryId}
-              onSelect={setCategoryId}
-              type={tab}
-            />
+            <label className="block text-xs text-surface-400 font-medium mb-2">Categoría</label>
+            <CategoryPicker categories={categories} selectedId={categoryId} onSelect={setCategoryId} type={tab} />
           </div>
         )}
 
-        {/* Subcategoría (solo para gasto/ingreso) */}
+        {/* Subcategory */}
         {tab !== 'transfer' && (
-          <SubcategoryPicker
-            subcategories={subcategories}
-            selectedId={subcategoryId}
-            onSelect={setSubcategoryId}
-            type={tab}
-          />
+          <SubcategoryPicker subcategories={subcategories} selectedId={subcategoryId} onSelect={setSubcategoryId} type={tab} />
         )}
 
-        {/* Cuenta */}
-        <AccountSelector
-          accounts={accounts}
-          selectedId={accountId}
-          onChange={setAccountId}
-          label={tab === 'transfer' ? 'Cuenta origen' : 'Cuenta'}
-        />
+        {/* Account */}
+        <AccountSelector accounts={accounts} selectedId={accountId} onChange={setAccountId} label={tab === 'transfer' ? 'Cuenta origen' : 'Cuenta'} />
 
-        {/* Cuenta destino (transferencia) */}
+        {/* Transfer destination */}
         {tab === 'transfer' && (
           <>
             <div className="flex justify-center">
-              <ArrowLeftRight size={20} className="text-dark-500" />
+              <div className="w-8 h-8 rounded-lg bg-surface-700 flex items-center justify-center">
+                <ArrowLeftRight size={16} className="text-surface-400" />
+              </div>
             </div>
-            <AccountSelector
-              accounts={accounts}
-              selectedId={toAccountId}
-              onChange={setToAccountId}
-              label="Cuenta destino"
-              excludeId={accountId}
-            />
+            <AccountSelector accounts={accounts} selectedId={toAccountId} onChange={setToAccountId} label="Cuenta destino" excludeId={accountId} />
           </>
         )}
 
-        {/* Persona (solo para gasto/ingreso) */}
+        {/* Person */}
         {tab !== 'transfer' && (
           <PersonaPicker personas={personas} selectedId={personId} onChange={setPersonId} label="Persona (opcional)" />
         )}
 
-        {/* Asociar a presupuesto */}
+        {/* Budget item */}
         {tab !== 'transfer' && (
-          <BudgetItemPicker
-            date={date}
-            selectedId={budgetItemId}
-            onSelect={setBudgetItemId}
-            transactionType={tab}
-          />
+          <BudgetItemPicker date={date} selectedId={budgetItemId} onSelect={setBudgetItemId} transactionType={tab} />
         )}
 
-        {/* Descripción */}
+        {/* Description */}
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Descripción (opcional)</label>
+          <label className="block text-xs text-surface-400 font-medium mb-1.5">Descripción (opcional)</label>
           <input
             type="text"
             value={description}
             onChange={e => setDescription(e.target.value)}
             placeholder="Ej: Almuerzo, Uber..."
-            className="w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500"
+            className="input"
           />
         </div>
 
-        {/* Fecha */}
+        {/* Date */}
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Fecha</label>
+          <label className="block text-xs text-surface-400 font-medium mb-1.5">Fecha</label>
           <input
             type="date"
             value={date}
             onChange={e => setDate(e.target.value)}
-            className="w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500"
+            className="input"
           />
         </div>
 
-        {/* Botón guardar */}
+        {/* Submit */}
         <button
           type="submit"
           disabled={saving || !amount}
-          className="w-full py-3.5 bg-plat-500 text-dark-900 font-bold rounded-xl hover:bg-plat-400 transition-colors disabled:opacity-50"
+          className="btn-primary w-full py-3 text-base disabled:opacity-50 cursor-pointer"
         >
           {saving ? 'Guardando...' : 'Guardar'}
         </button>

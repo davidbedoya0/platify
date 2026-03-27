@@ -11,9 +11,9 @@ const icons = {
 }
 
 const colors = {
-  success: 'bg-emerald/20 border-emerald/30 text-emerald',
-  error: 'bg-danger/20 border-danger/30 text-danger',
-  info: 'bg-info/20 border-info/30 text-info',
+  success: 'bg-income/15 border-income/25 text-income',
+  error: 'bg-expense/15 border-expense/25 text-expense',
+  info: 'bg-info/15 border-info/25 text-info',
 }
 
 export function ToastProvider({ children }) {
@@ -32,11 +32,11 @@ export function ToastProvider({ children }) {
       {toast && (
         <div className="fixed bottom-20 lg:bottom-8 left-4 right-4 z-[200] flex justify-center pointer-events-none">
           <div className={cn(
-            'toast-enter flex items-center gap-2 px-4 py-3 rounded-xl border backdrop-blur-lg text-sm max-w-sm pointer-events-auto',
+            'toast-enter flex items-center gap-2.5 px-4 py-3 rounded-lg border text-sm max-w-sm pointer-events-auto shadow-xl shadow-black/30',
             colors[toast.type]
           )}>
-            <Icon size={18} />
-            <span>{toast.message}</span>
+            <Icon size={16} strokeWidth={2} />
+            <span className="font-medium">{toast.message}</span>
           </div>
         </div>
       )}

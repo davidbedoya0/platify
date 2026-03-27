@@ -93,18 +93,18 @@ export default function Incomes() {
     if (!items.length) return null
     return (
       <div>
-        <h3 className="text-xs text-dark-500 uppercase mb-2">{title}</h3>
-        <div className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+        <h3 className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-3">{title}</h3>
+        <div className="space-y-2 lg:grid lg:grid-cols-2 xl:grid-cols-3 lg:gap-3 lg:space-y-0">
           {items.map(inc => (
-            <button key={inc.id} onClick={() => openEdit(inc)} className="w-full glass-card p-4 flex items-center gap-3 text-left">
-              <span className="text-xl">{inc.category?.icon || '💰'}</span>
+            <button key={inc.id} onClick={() => openEdit(inc)} className="w-full card p-4 flex items-center gap-3 text-left cursor-pointer">
+              <span className="text-xl">{inc.category?.icon || '---'}</span>
               <div className="flex-1">
-                <p className="text-sm font-medium text-dark-100">{inc.name}</p>
-                <p className="text-xs text-dark-500">
+                <p className="text-sm font-medium text-surface-100">{inc.name}</p>
+                <p className="text-xs text-surface-400">
                   {INCOME_TYPES[inc.type]} · {inc.certainty === 'confirmed' ? 'Confirmado' : 'Planeado'}
                 </p>
               </div>
-              <span className="mono text-sm text-emerald">{formatCurrency(inc.amount)}</span>
+              <span className="mono text-sm text-income">{formatCurrency(inc.amount)}</span>
             </button>
           ))}
         </div>
@@ -113,11 +113,11 @@ export default function Incomes() {
   }
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate('/more')} className="text-dark-400 hover:text-dark-200 lg:hidden"><ArrowLeft size={18} /></button>
+        <button onClick={() => navigate(-1)} className="text-surface-400 hover:text-surface-200 lg:hidden cursor-pointer"><ArrowLeft size={18} /></button>
         <h1 className="text-xl font-bold flex-1">Ingresos</h1>
-        <button onClick={openCreate} className="p-2 bg-plat-500 rounded-xl text-dark-900"><Plus size={20} /></button>
+        <button onClick={openCreate} className="btn-primary p-2 rounded-xl cursor-pointer"><Plus size={20} /></button>
       </div>
 
       {incomes.length > 0 ? (
@@ -133,20 +133,20 @@ export default function Incomes() {
       <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editItem ? 'Editar ingreso' : 'Nuevo ingreso'}>
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Nombre</label>
-            <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Salario, Prima..." className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Nombre</label>
+            <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Salario, Prima..." className="input w-full" />
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Monto</label>
-            <input type="number" inputMode="numeric" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: e.target.value }))} placeholder="0" className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" />
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Monto</label>
+            <input type="number" inputMode="numeric" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: e.target.value }))} placeholder="0" className="input w-full mono" />
           </div>
           {/* Tipo de ingreso */}
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Tipo</label>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Tipo</label>
             <div className="flex gap-2">
               {Object.entries(INCOME_TYPES).map(([k, v]) => (
                 <button key={k} type="button" onClick={() => setForm(f => ({ ...f, type: k }))}
-                  className={cn('flex-1 py-2 text-sm rounded-xl border transition-colors', form.type === k ? 'border-plat-500 text-plat-500 bg-plat-500/10' : 'border-dark-700 text-dark-400')}>
+                  className={cn('flex-1 py-2 text-sm rounded-xl border transition-colors cursor-pointer', form.type === k ? 'border-brand-500 text-brand-500 bg-brand-500/10' : 'border-white/[0.06] text-surface-400')}>
                   {v}
                 </button>
               ))}
@@ -154,20 +154,20 @@ export default function Incomes() {
           </div>
           {/* Certeza */}
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Certeza</label>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Certeza</label>
             <div className="flex gap-2">
               <button type="button" onClick={() => setForm(f => ({ ...f, certainty: 'confirmed' }))}
-                className={cn('flex-1 py-2 text-sm rounded-xl border', form.certainty === 'confirmed' ? 'border-emerald text-emerald bg-emerald/10' : 'border-dark-700 text-dark-400')}>
+                className={cn('flex-1 py-2 text-sm rounded-xl border cursor-pointer', form.certainty === 'confirmed' ? 'border-income text-income bg-income/10' : 'border-white/[0.06] text-surface-400')}>
                 Confirmado
               </button>
               <button type="button" onClick={() => setForm(f => ({ ...f, certainty: 'planned' }))}
-                className={cn('flex-1 py-2 text-sm rounded-xl border', form.certainty === 'planned' ? 'border-warning text-warning bg-warning/10' : 'border-dark-700 text-dark-400')}>
+                className={cn('flex-1 py-2 text-sm rounded-xl border cursor-pointer', form.certainty === 'planned' ? 'border-warning text-warning bg-warning/10' : 'border-white/[0.06] text-surface-400')}>
                 Planeado
               </button>
             </div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Categoría</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Categoría</label>
             <CategoryPicker categories={categories} selectedId={form.category_id} onSelect={id => setForm(f => ({ ...f, category_id: id }))} type="income" />
           </div>
           <SubcategoryPicker subcategories={subcategories} selectedId={form.subcategory_id} onSelect={id => setForm(f => ({ ...f, subcategory_id: id }))} type="income" />
@@ -176,31 +176,31 @@ export default function Incomes() {
           {form.type === 'fixed' && (
             <>
               <div>
-                <label className="block text-sm text-dark-400 mb-1.5">Frecuencia</label>
-                <select value={form.frequency} onChange={e => setForm(f => ({ ...f, frequency: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500">
+                <label className="text-xs text-surface-400 font-medium block mb-1.5">Frecuencia</label>
+                <select value={form.frequency} onChange={e => setForm(f => ({ ...f, frequency: e.target.value }))} className="input w-full">
                   {Object.entries(FREQUENCIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm text-dark-400 mb-1.5">Inicio</label>
-                  <input type="date" value={form.start_date} onChange={e => setForm(f => ({ ...f, start_date: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+                  <label className="text-xs text-surface-400 font-medium block mb-1.5">Inicio</label>
+                  <input type="date" value={form.start_date} onChange={e => setForm(f => ({ ...f, start_date: e.target.value }))} className="input w-full" />
                 </div>
                 <div>
-                  <label className="block text-sm text-dark-400 mb-1.5">Fin</label>
-                  <input type="date" value={form.end_date} onChange={e => setForm(f => ({ ...f, end_date: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+                  <label className="text-xs text-surface-400 font-medium block mb-1.5">Fin</label>
+                  <input type="date" value={form.end_date} onChange={e => setForm(f => ({ ...f, end_date: e.target.value }))} className="input w-full" />
                 </div>
               </div>
             </>
           )}
           {form.type === 'expected' && (
             <div>
-              <label className="block text-sm text-dark-400 mb-1.5">Fecha estimada</label>
-              <input type="date" value={form.expected_date} onChange={e => setForm(f => ({ ...f, expected_date: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+              <label className="text-xs text-surface-400 font-medium block mb-1.5">Fecha estimada</label>
+              <input type="date" value={form.expected_date} onChange={e => setForm(f => ({ ...f, expected_date: e.target.value }))} className="input w-full" />
             </div>
           )}
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl hover:bg-plat-400">{editItem ? 'Actualizar' : 'Guardar'}</button>
-          {editItem && <button type="button" onClick={() => { if (confirm('¿Eliminar?')) handleDelete(editItem.id) }} className="w-full py-2.5 text-sm text-danger border border-danger/30 rounded-xl hover:bg-danger/10">Eliminar</button>}
+          <button type="submit" className="btn-primary w-full cursor-pointer">{editItem ? 'Actualizar' : 'Guardar'}</button>
+          {editItem && <button type="button" onClick={() => { if (confirm('¿Eliminar?')) handleDelete(editItem.id) }} className="w-full py-2.5 text-sm text-expense border border-expense/30 rounded-xl hover:bg-expense/10 cursor-pointer">Eliminar</button>}
         </form>
       </Modal>
     </div>

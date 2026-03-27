@@ -1,97 +1,115 @@
 import { NavLink } from 'react-router-dom'
 import {
-  Home, Wallet, Clock, PlusCircle,
+  LayoutDashboard, Wallet, Clock, PlusCircle,
   DollarSign, Receipt, Landmark, Target, TrendingUp,
-  Calculator, Settings, Users
+  Calculator, Settings, Users, ChevronRight
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 
-const sections = [
-  {
-    label: null,
-    items: [
-      { to: '/', icon: Home, label: 'Dashboard' },
-      { to: '/accounts', icon: Wallet, label: 'Cuentas' },
-      { to: '/history', icon: Clock, label: 'Historial' },
-      { to: '/add/expense', icon: PlusCircle, label: 'Registrar' },
-    ],
-  },
-  {
-    label: 'Planificación',
-    items: [
-      { to: '/incomes', icon: DollarSign, label: 'Ingresos' },
-      { to: '/fixed-expenses', icon: Receipt, label: 'Gastos fijos' },
-      { to: '/debts', icon: Landmark, label: 'Deudas' },
-      { to: '/personas', icon: Users, label: 'Personas' },
-      { to: '/savings', icon: Target, label: 'Metas de ahorro' },
-      { to: '/investments', icon: TrendingUp, label: 'Inversiones' },
-    ],
-  },
-  {
-    label: null,
-    items: [
-      { to: '/budgets', icon: Calculator, label: 'Presupuestos', highlight: true },
-    ],
-  },
-  {
-    label: null,
-    items: [
-      { to: '/settings', icon: Settings, label: 'Configuración' },
-    ],
-  },
+const mainNav = [
+  { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/accounts', icon: Wallet, label: 'Cuentas' },
+  { to: '/history', icon: Clock, label: 'Historial' },
+]
+
+const planNav = [
+  { to: '/budgets', icon: Calculator, label: 'Presupuestos' },
+  { to: '/incomes', icon: DollarSign, label: 'Ingresos' },
+  { to: '/fixed-expenses', icon: Receipt, label: 'Gastos fijos' },
+  { to: '/debts', icon: Landmark, label: 'Deudas' },
+  { to: '/savings', icon: Target, label: 'Metas de ahorro' },
+  { to: '/investments', icon: TrendingUp, label: 'Inversiones' },
+  { to: '/personas', icon: Users, label: 'Personas' },
 ]
 
 export default function Sidebar() {
   return (
-    <aside className="hidden lg:flex flex-col w-64 shrink-0 h-full bg-dark-900 border-r border-dark-700/50 overflow-y-auto">
+    <aside className="hidden lg:flex flex-col w-[260px] shrink-0 h-full bg-surface-800 border-r border-white/[0.06]">
       {/* Logo */}
-      <div className="px-6 py-6 border-b border-dark-700/30">
+      <div className="px-5 h-16 flex items-center border-b border-white/[0.06]">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-plat-500 flex items-center justify-center">
-            <span className="text-dark-900 font-bold text-lg">P</span>
+          <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
+            <span className="text-white font-bold text-sm tracking-tight">P</span>
           </div>
-          <span className="text-lg font-bold text-dark-100">Platify</span>
+          <span className="text-base font-semibold text-surface-50 tracking-tight">Platify</span>
         </div>
       </div>
 
-      {/* Navegación */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
-        {sections.map((section, si) => (
-          <div key={si}>
-            {section.label && (
-              <p className="px-3 pt-5 pb-2 text-[10px] uppercase tracking-wider text-dark-600 font-semibold">
-                {section.label}
-              </p>
-            )}
-            {si === 2 && <div className="my-3 border-t border-dark-700/30" />}
-            {section.items.map(({ to, icon: Icon, label, highlight }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === '/'}
-                className={({ isActive }) => cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all group',
-                  highlight && !isActive && 'bg-plat-500/5 border border-plat-500/20 text-plat-400 hover:bg-plat-500/10',
-                  highlight && isActive && 'bg-plat-500/15 border border-plat-500/40 text-plat-500',
-                  !highlight && isActive && 'bg-dark-800 text-plat-500',
-                  !highlight && !isActive && 'text-dark-400 hover:text-dark-200 hover:bg-dark-800/50',
-                )}
-              >
-                <Icon size={18} strokeWidth={1.8} />
-                <span className="font-medium">{label}</span>
-                {highlight && (
-                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-plat-500" />
-                )}
-              </NavLink>
-            ))}
-            {si === 2 && <div className="my-3 border-t border-dark-700/30" />}
-          </div>
-        ))}
+      {/* Quick action */}
+      <div className="px-4 pt-4 pb-2">
+        <NavLink
+          to="/add/expense"
+          className="flex items-center justify-center gap-2 w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+        >
+          <PlusCircle size={16} strokeWidth={2} />
+          <span>Registrar</span>
+        </NavLink>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-2 overflow-y-auto">
+        <div className="space-y-0.5">
+          {mainNav.map(({ to, icon: Icon, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) => cn(
+                'flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all cursor-pointer',
+                isActive
+                  ? 'bg-white/[0.08] text-surface-50'
+                  : 'text-surface-300 hover:text-surface-100 hover:bg-white/[0.04]',
+              )}
+            >
+              <Icon size={18} strokeWidth={1.8} />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </div>
+
+        <div className="my-3 mx-3 border-t border-white/[0.06]" />
+
+        <p className="px-3 pt-1 pb-2 text-[10px] uppercase tracking-[0.08em] text-surface-400 font-semibold">
+          Planificación
+        </p>
+
+        <div className="space-y-0.5">
+          {planNav.map(({ to, icon: Icon, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => cn(
+                'flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all cursor-pointer',
+                isActive
+                  ? 'bg-white/[0.08] text-surface-50'
+                  : 'text-surface-300 hover:text-surface-100 hover:bg-white/[0.04]',
+              )}
+            >
+              <Icon size={18} strokeWidth={1.8} />
+              <span>{label}</span>
+              {to === '/budgets' && (
+                <ChevronRight size={14} className="ml-auto text-surface-400" />
+              )}
+            </NavLink>
+          ))}
+        </div>
       </nav>
 
       {/* Footer */}
-      <div className="px-6 py-4 border-t border-dark-700/30">
-        <p className="text-[10px] text-dark-600">Platify v1.0</p>
+      <div className="px-4 py-3 border-t border-white/[0.06]">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) => cn(
+            'flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all cursor-pointer',
+            isActive
+              ? 'bg-white/[0.08] text-surface-50'
+              : 'text-surface-300 hover:text-surface-100 hover:bg-white/[0.04]',
+          )}
+        >
+          <Settings size={18} strokeWidth={1.8} />
+          <span>Configuración</span>
+        </NavLink>
+        <p className="px-3 pt-2 text-[10px] text-surface-500">Platify v1.0</p>
       </div>
     </aside>
   )

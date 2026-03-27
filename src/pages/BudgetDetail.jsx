@@ -26,7 +26,7 @@ export default function BudgetDetail() {
 
   async function loadData() {
     const { data: b } = await getBudget(id)
-    if (!b) { navigate('/budgets'); return }
+    if (!b) { navigate('/app/budgets'); return }
     setBudget(b)
 
     const { data: bi } = await getBudgetItems(b.id)
@@ -171,12 +171,12 @@ export default function BudgetDetail() {
     other: Sparkles,
   }
   const typeColors = {
-    income: 'text-emerald',
-    fixed_expense: 'text-danger',
+    income: 'text-income',
+    fixed_expense: 'text-expense',
     debt_payment: 'text-warning',
-    savings: 'text-plat-500',
+    savings: 'text-brand-500',
     leisure: 'text-info',
-    other: 'text-dark-400',
+    other: 'text-surface-400',
   }
 
   function renderItemDetail(item) {
@@ -212,17 +212,17 @@ export default function BudgetDetail() {
   }
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
-      <button onClick={() => navigate('/budgets')} className="flex items-center gap-2 text-dark-400 hover:text-dark-200">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
+      <button onClick={() => navigate('/app/budgets')} className="flex items-center gap-2 text-surface-400 hover:text-surface-200 cursor-pointer">
         <ArrowLeft size={18} /> Presupuestos
       </button>
 
       {/* Header del presupuesto */}
       <div className="text-center">
         <h1 className="text-lg font-bold">{budget?.name || 'Presupuesto'}</h1>
-        <p className="text-sm text-dark-500">{budget ? formatMonth(budget.month) : ''}</p>
+        <p className="text-sm text-surface-500">{budget ? formatMonth(budget.month) : ''}</p>
         {budget?.is_principal && (
-          <span className="inline-block mt-1 text-[10px] px-2 py-0.5 bg-plat-500/15 text-plat-500 rounded-full font-medium">
+          <span className="inline-block mt-1 text-[10px] px-2 py-0.5 bg-brand-500/15 text-brand-500 rounded-full font-medium">
             Principal
           </span>
         )}
@@ -231,32 +231,32 @@ export default function BudgetDetail() {
       {/* Desktop: 2 columnas para resumen */}
       <div className="lg:grid lg:grid-cols-2 lg:gap-4 space-y-4 lg:space-y-0">
         {/* Resumen */}
-        <div className="glass-card p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-dark-300 mb-2">Resumen del mes</h2>
+        <div className="card p-4 space-y-3">
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-2">Resumen del mes</h2>
           <div className="grid grid-cols-2 gap-4 text-center">
             <div>
-              <p className="text-xs text-dark-500">Ingresos esperados</p>
-              <p className="mono text-sm text-emerald">{formatCurrency(totalBudgetedIncome)}</p>
-              <p className="text-[10px] text-dark-500">Ejecutado: {formatCurrency(totalExecutedIncome)}</p>
+              <p className="text-xs text-surface-400 font-medium">Ingresos esperados</p>
+              <p className="mono text-sm text-income">{formatCurrency(totalBudgetedIncome)}</p>
+              <p className="text-[10px] text-surface-500">Ejecutado: {formatCurrency(totalExecutedIncome)}</p>
             </div>
             <div>
-              <p className="text-xs text-dark-500">Gastos presupuestados</p>
-              <p className="mono text-sm text-danger">{formatCurrency(totalBudgetedExpense)}</p>
-              <p className="text-[10px] text-dark-500">Ejecutado: {formatCurrency(totalExecutedExpense)}</p>
+              <p className="text-xs text-surface-400 font-medium">Gastos presupuestados</p>
+              <p className="mono text-sm text-expense">{formatCurrency(totalBudgetedExpense)}</p>
+              <p className="text-[10px] text-surface-500">Ejecutado: {formatCurrency(totalExecutedExpense)}</p>
             </div>
           </div>
 
           {/* Balance real vs proyectado */}
-          <div className="grid grid-cols-2 gap-4 text-center border-t border-dark-700/50 pt-3">
+          <div className="grid grid-cols-2 gap-4 text-center border-t border-white/[0.06] pt-3">
             <div>
-              <p className="text-xs text-dark-500">Balance proyectado</p>
-              <p className={cn('mono text-lg', balance >= 0 ? 'text-emerald' : 'text-danger')}>
+              <p className="text-xs text-surface-400 font-medium">Balance proyectado</p>
+              <p className={cn('mono text-lg', balance >= 0 ? 'text-income' : 'text-expense')}>
                 {formatCurrency(balance)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-dark-500">Balance real</p>
-              <p className={cn('mono text-lg', realBalance >= 0 ? 'text-emerald' : 'text-danger')}>
+              <p className="text-xs text-surface-400 font-medium">Balance real</p>
+              <p className={cn('mono text-lg', realBalance >= 0 ? 'text-income' : 'text-expense')}>
                 {formatCurrency(realBalance)}
               </p>
             </div>
@@ -266,10 +266,10 @@ export default function BudgetDetail() {
           {totalBudgetedExpense > 0 && (
             <>
               <div className="text-center">
-                <p className="text-xs text-dark-500">
+                <p className="text-xs text-surface-400 font-medium">
                   {totalExecutedExpense > totalBudgetedExpense ? 'Excedido en' : 'Disponible'}
                 </p>
-                <p className={cn('mono text-sm font-semibold', totalExecutedExpense > totalBudgetedExpense ? 'text-danger' : 'text-emerald')}>
+                <p className={cn('mono text-sm font-semibold', totalExecutedExpense > totalBudgetedExpense ? 'text-expense' : 'text-income')}>
                   {formatCurrency(Math.abs(totalBudgetedExpense - totalExecutedExpense))}
                 </p>
               </div>
@@ -279,13 +279,13 @@ export default function BudgetDetail() {
 
           {/* Proyección mes actual */}
           {isCurrentMonth && totalBudgetedExpense > 0 && (
-            <div className="border-t border-dark-700/50 pt-3 text-center">
-              <p className="text-xs text-dark-500">Proyeccion a fin de mes</p>
-              <p className={cn('mono text-sm', projectedExpense > totalBudgetedExpense ? 'text-danger' : 'text-emerald')}>
+            <div className="border-t border-white/[0.06] pt-3 text-center">
+              <p className="text-xs text-surface-400 font-medium">Proyeccion a fin de mes</p>
+              <p className={cn('mono text-sm', projectedExpense > totalBudgetedExpense ? 'text-expense' : 'text-income')}>
                 {formatCurrency(projectedExpense)}
               </p>
               {projectedExpense > totalBudgetedExpense && (
-                <p className="text-[10px] text-danger mt-0.5">
+                <p className="text-[10px] text-expense mt-0.5">
                   A este ritmo te pasaras por {formatCurrency(projectedExpense - totalBudgetedExpense)}
                 </p>
               )}
@@ -294,16 +294,16 @@ export default function BudgetDetail() {
         </div>
 
         {/* Comparación presupuesto vs ejecución */}
-        <div className="glass-card p-4">
-          <h2 className="text-sm font-semibold text-dark-300 mb-3">Presupuesto vs Ejecucion</h2>
+        <div className="card p-4">
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-3">Presupuesto vs Ejecucion</h2>
           {compareData.length > 0 ? (
             <BudgetCompare items={compareData} />
           ) : (
-            <p className="text-sm text-dark-500 text-center py-4">Agrega lineas para ver la comparacion</p>
+            <p className="text-sm text-surface-500 text-center py-4">Agrega lineas para ver la comparacion</p>
           )}
           {incomeCompareData.length > 0 && (
-            <div className="mt-4 pt-3 border-t border-dark-700/50">
-              <p className="text-xs text-dark-400 mb-2 font-semibold uppercase tracking-wide">Ingresos</p>
+            <div className="mt-4 pt-3 border-t border-white/[0.06]">
+              <p className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-2">Ingresos</p>
               <BudgetCompare items={incomeCompareData} isIncome />
             </div>
           )}
@@ -312,26 +312,26 @@ export default function BudgetDetail() {
 
       {/* ── Salud del presupuesto ── */}
       {(overBudgetItems.length > 0 || underBudgetItems.length > 0 || unbudgetedExpenses.length > 0) && (
-        <div className="glass-card p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-dark-300 mb-2">Salud del presupuesto</h2>
+        <div className="card p-4 space-y-3">
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-2">Salud del presupuesto</h2>
 
           {/* Items sobregirados */}
           {overBudgetItems.length > 0 && (
             <div>
               <div className="flex items-center gap-1.5 mb-2">
-                <TrendingUp size={14} className="text-danger" />
-                <p className="text-xs font-semibold text-danger">Sobregirados ({overBudgetItems.length})</p>
+                <TrendingUp size={14} className="text-expense" />
+                <p className="text-xs font-semibold text-expense">Sobregirados ({overBudgetItems.length})</p>
               </div>
               <div className="space-y-1.5">
                 {overBudgetItems.map((item, i) => {
                   const excess = item.executed - item.budgeted
                   const pct = Math.round((item.executed / item.budgeted) * 100)
                   return (
-                    <div key={i} className="flex items-center justify-between py-1.5 px-3 bg-danger/5 rounded-lg border border-danger/10">
-                      <span className="text-sm text-dark-200">{item.categoryIcon && `${item.categoryIcon} `}{item.label}</span>
+                    <div key={i} className="flex items-center justify-between py-1.5 px-3 bg-expense/5 rounded-lg border border-expense/10">
+                      <span className="text-sm text-surface-200">{item.categoryIcon && `${item.categoryIcon} `}{item.label}</span>
                       <div className="text-right">
-                        <span className="mono text-xs text-danger">+{formatCurrency(excess)}</span>
-                        <span className="text-[10px] text-dark-500 ml-2">({pct}%)</span>
+                        <span className="mono text-xs text-expense">+{formatCurrency(excess)}</span>
+                        <span className="text-[10px] text-surface-500 ml-2">({pct}%)</span>
                       </div>
                     </div>
                   )
@@ -344,19 +344,19 @@ export default function BudgetDetail() {
           {underBudgetItems.length > 0 && (
             <div>
               <div className="flex items-center gap-1.5 mb-2">
-                <CheckCircle size={14} className="text-emerald" />
-                <p className="text-xs font-semibold text-emerald">Con saldo disponible ({underBudgetItems.length})</p>
+                <CheckCircle size={14} className="text-income" />
+                <p className="text-xs font-semibold text-income">Con saldo disponible ({underBudgetItems.length})</p>
               </div>
               <div className="space-y-1.5">
                 {underBudgetItems.map((item, i) => {
                   const remaining = item.budgeted - item.executed
                   const pct = Math.round((item.executed / item.budgeted) * 100)
                   return (
-                    <div key={i} className="flex items-center justify-between py-1.5 px-3 bg-emerald/5 rounded-lg border border-emerald/10">
-                      <span className="text-sm text-dark-200">{item.categoryIcon && `${item.categoryIcon} `}{item.label}</span>
+                    <div key={i} className="flex items-center justify-between py-1.5 px-3 bg-income/5 rounded-lg border border-income/10">
+                      <span className="text-sm text-surface-200">{item.categoryIcon && `${item.categoryIcon} `}{item.label}</span>
                       <div className="text-right">
-                        <span className="mono text-xs text-emerald">{formatCurrency(remaining)}</span>
-                        <span className="text-[10px] text-dark-500 ml-2">({pct}% usado)</span>
+                        <span className="mono text-xs text-income">{formatCurrency(remaining)}</span>
+                        <span className="text-[10px] text-surface-500 ml-2">({pct}% usado)</span>
                       </div>
                     </div>
                   )
@@ -367,11 +367,11 @@ export default function BudgetDetail() {
 
           {/* Resumen rápido */}
           {remainingBudget !== 0 && (
-            <div className="border-t border-dark-700/50 pt-3 text-center">
-              <p className="text-xs text-dark-500">
+            <div className="border-t border-white/[0.06] pt-3 text-center">
+              <p className="text-xs text-surface-400 font-medium">
                 {remainingBudget > 0 ? 'Total disponible en presupuesto' : 'Total excedido del presupuesto'}
               </p>
-              <p className={cn('mono text-sm font-semibold', remainingBudget > 0 ? 'text-emerald' : 'text-danger')}>
+              <p className={cn('mono text-sm font-semibold', remainingBudget > 0 ? 'text-income' : 'text-expense')}>
                 {formatCurrency(Math.abs(remainingBudget))}
               </p>
             </div>
@@ -381,21 +381,21 @@ export default function BudgetDetail() {
 
       {/* ── Gastos fuera del presupuesto ── */}
       {unbudgetedExpenses.length > 0 && (
-        <div className="glass-card p-4">
+        <div className="card p-4">
           <button
             onClick={() => setShowUnbudgeted(prev => !prev)}
-            className="w-full flex items-center justify-between"
+            className="w-full flex items-center justify-between cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <AlertTriangle size={15} className="text-warning" />
-              <h2 className="text-sm font-semibold text-dark-300">Gastos fuera del presupuesto</h2>
+              <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">Gastos fuera del presupuesto</h2>
             </div>
             <div className="flex items-center gap-2">
               <span className="mono text-sm text-warning font-semibold">{formatCurrency(totalUnbudgeted)}</span>
               <span className="text-[10px] px-1.5 py-0.5 bg-warning/15 text-warning rounded-full">{unbudgetedExpenses.length}</span>
               {showUnbudgeted
-                ? <ChevronUp size={14} className="text-dark-600" />
-                : <ChevronDown size={14} className="text-dark-600" />
+                ? <ChevronUp size={14} className="text-surface-600" />
+                : <ChevronDown size={14} className="text-surface-600" />
               }
             </div>
           </button>
@@ -407,9 +407,9 @@ export default function BudgetDetail() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm">{tx.category?.icon || '📦'}</span>
-                      <p className="text-sm text-dark-200 truncate">{tx.description || tx.category?.name || 'Sin descripcion'}</p>
+                      <p className="text-sm text-surface-200 truncate">{tx.description || tx.category?.name || 'Sin descripcion'}</p>
                     </div>
-                    <p className="text-[10px] text-dark-500">{tx.category?.name || 'Sin categoria'}</p>
+                    <p className="text-[10px] text-surface-500">{tx.category?.name || 'Sin categoria'}</p>
                   </div>
                   <span className="mono text-sm text-warning shrink-0">{formatCurrency(tx.amount)}</span>
                 </div>
@@ -420,16 +420,16 @@ export default function BudgetDetail() {
       )}
 
       {/* Líneas del presupuesto agrupadas por tipo con subtotales */}
-      <div className="glass-card p-4 space-y-1">
+      <div className="card p-4 space-y-1">
         <div className="flex justify-between items-center mb-3">
-          <h2 className="text-sm font-semibold text-dark-300">Lineas del presupuesto</h2>
-          <button onClick={openCreate} className="text-xs text-plat-500 flex items-center gap-1">
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">Lineas del presupuesto</h2>
+          <button onClick={openCreate} className="text-xs text-brand-500 flex items-center gap-1 cursor-pointer">
             <Plus size={14} /> Agregar
           </button>
         </div>
 
         {items.length === 0 && (
-          <p className="text-sm text-dark-500 text-center py-4">No hay lineas. Agrega ingresos, gastos y metas.</p>
+          <p className="text-sm text-surface-500 text-center py-4">No hay lineas. Agrega ingresos, gastos y metas.</p>
         )}
 
         {typeOrder.map(type => {
@@ -442,22 +442,22 @@ export default function BudgetDetail() {
           const isCollapsed = collapsedTypes[type]
 
           return (
-            <div key={type} className="border-b border-dark-700/20 last:border-0 pb-2 last:pb-0">
+            <div key={type} className="border-b border-white/[0.06] last:border-0 pb-2 last:pb-0">
               {/* Cabecera de tipo con subtotal (clickeable para colapsar) */}
               <button
                 onClick={() => toggleType(type)}
-                className="w-full flex items-center gap-2 py-2 px-1 hover:bg-dark-800/30 rounded-lg transition-colors"
+                className="w-full flex items-center gap-2 py-2 px-1 hover:bg-surface-800/30 rounded-lg transition-colors cursor-pointer"
               >
                 <Icon size={15} className={color} />
-                <span className="text-xs font-semibold text-dark-400 uppercase tracking-wide flex-1 text-left">
+                <span className="text-xs font-medium text-surface-400 uppercase tracking-wider flex-1 text-left">
                   {BUDGET_ITEM_TYPES[type]}
                 </span>
                 <span className={cn('mono text-sm font-semibold', color)}>
                   {formatCurrency(subtotal)}
                 </span>
                 {isCollapsed
-                  ? <ChevronDown size={14} className="text-dark-600" />
-                  : <ChevronUp size={14} className="text-dark-600" />
+                  ? <ChevronDown size={14} className="text-surface-600" />
+                  : <ChevronUp size={14} className="text-surface-600" />
                 }
               </button>
 
@@ -471,46 +471,46 @@ export default function BudgetDetail() {
                     const pct = budgeted > 0 ? Math.round((executed / budgeted) * 100) : 0
                     const isOver = executed > budgeted
                     return (
-                      <div key={item.id} className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-dark-800/30 transition-colors">
+                      <div key={item.id} className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-surface-800/30 transition-colors">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             {item.category?.icon && <span className="text-sm">{item.category.icon}</span>}
-                            <p className="text-sm text-dark-200 truncate">{item.label}</p>
+                            <p className="text-sm text-surface-200 truncate">{item.label}</p>
                           </div>
                           {/* Mini barra de ejecución */}
                           {budgeted > 0 && executed > 0 && (
                             <div className="flex items-center gap-2 mt-0.5">
-                              <div className="h-1 flex-1 bg-dark-700/50 rounded-full overflow-hidden max-w-[120px]">
+                              <div className="h-1 flex-1 bg-surface-800/50 rounded-full overflow-hidden max-w-[120px]">
                                 <div
-                                  className={cn('h-full rounded-full', isOver ? 'bg-danger' : pct >= 80 ? 'bg-warning' : 'bg-emerald')}
+                                  className={cn('h-full rounded-full', isOver ? 'bg-expense' : pct >= 80 ? 'bg-warning' : 'bg-income')}
                                   style={{ width: `${Math.min(pct, 100)}%` }}
                                 />
                               </div>
-                              <span className={cn('text-[10px] mono', isOver ? 'text-danger' : 'text-dark-500')}>
+                              <span className={cn('text-[10px] mono', isOver ? 'text-expense' : 'text-surface-500')}>
                                 {formatCurrency(executed)}/{formatCurrency(budgeted)}
                               </span>
                             </div>
                           )}
                           {detail && (
-                            <p className={cn('text-[10px] mt-0.5', detail.includes('Sin vincular') ? 'text-warning' : 'text-dark-500')}>
+                            <p className={cn('text-[10px] mt-0.5', detail.includes('Sin vincular') ? 'text-warning' : 'text-surface-500')}>
                               {detail}
                             </p>
                           )}
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className={cn('mono text-sm', type === 'income' ? 'text-emerald' : 'text-dark-300')}>
+                          <span className={cn('mono text-sm', type === 'income' ? 'text-income' : 'text-surface-300')}>
                             {formatCurrency(item.amount)}
                           </span>
                           <button
                             onClick={() => openEdit(item)}
-                            className="text-dark-600 hover:text-plat-500 transition-colors p-1"
+                            className="text-surface-600 hover:text-brand-500 transition-colors p-1 cursor-pointer"
                             title="Editar"
                           >
                             <Pencil size={12} />
                           </button>
                           <button
                             onClick={() => handleDeleteItem(item.id)}
-                            className="text-dark-600 hover:text-danger transition-colors p-1"
+                            className="text-surface-600 hover:text-expense transition-colors p-1 cursor-pointer"
                             title="Eliminar"
                           >
                             <Trash2 size={12} />

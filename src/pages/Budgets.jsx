@@ -85,11 +85,11 @@ export default function Budgets() {
   }
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate('/more')} className="text-dark-400 hover:text-dark-200 lg:hidden"><ArrowLeft size={18} /></button>
+        <button onClick={() => navigate(-1)} className="text-surface-400 hover:text-surface-200 cursor-pointer lg:hidden"><ArrowLeft size={18} /></button>
         <h1 className="text-xl font-bold flex-1">Presupuestos</h1>
-        <button onClick={handleCreateCurrent} className="p-2 bg-plat-500 rounded-xl text-dark-900"><Plus size={20} /></button>
+        <button onClick={handleCreateCurrent} className="p-2 bg-brand-500 rounded-lg text-surface-900 cursor-pointer"><Plus size={20} /></button>
       </div>
 
       {budgets.length > 0 ? (
@@ -102,10 +102,10 @@ export default function Budgets() {
             {monthGroups.map(({ month, budgets: monthBudgets }) => (
               <div key={month}>
                 <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-sm font-semibold text-dark-300">{formatMonth(month)}</h2>
+                  <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">{formatMonth(month)}</h2>
                   <button
                     onClick={() => handleCreateForMonth(month)}
-                    className="text-[10px] text-dark-500 hover:text-plat-500 flex items-center gap-1 transition-colors"
+                    className="text-[10px] text-surface-500 hover:text-brand-500 flex items-center gap-1 transition-colors cursor-pointer"
                     title="Crear presupuesto alternativo"
                   >
                     <Copy size={12} /> Alternativo
@@ -119,7 +119,7 @@ export default function Budgets() {
                     return (
                       <div
                         key={b.id}
-                        className="glass-card p-4 text-left hover:bg-dark-700/30 transition-colors"
+                        className="card p-4 text-left hover:bg-surface-800/30 transition-colors"
                       >
                         {/* Header con nombre + acciones */}
                         <div className="flex items-center gap-2 mb-3">
@@ -129,31 +129,31 @@ export default function Budgets() {
                               if (!b.is_principal) handleSetPrincipal(b.id, b.month)
                             }}
                             className={cn(
-                              'shrink-0 transition-colors',
+                              'shrink-0 transition-colors cursor-pointer',
                               b.is_principal
-                                ? 'text-plat-500'
-                                : 'text-dark-600 hover:text-plat-400'
+                                ? 'text-brand-500'
+                                : 'text-surface-600 hover:text-brand-400'
                             )}
                             title={b.is_principal ? 'Principal' : 'Marcar como principal'}
                           >
                             <Star size={16} fill={b.is_principal ? 'currentColor' : 'none'} />
                           </button>
                           <button
-                            onClick={() => navigate(`/budgets/${b.id}`)}
-                            className="flex-1 min-w-0 text-left"
+                            onClick={() => navigate(`/app/budgets/${b.id}`)}
+                            className="flex-1 min-w-0 text-left cursor-pointer"
                           >
                             <div className="flex items-center gap-2">
-                              <p className="text-sm font-semibold text-dark-100 truncate">{b.name}</p>
+                              <p className="text-sm font-semibold text-surface-100 truncate">{b.name}</p>
                               {b.is_principal && (
-                                <span className="text-[9px] px-1.5 py-0.5 bg-plat-500/15 text-plat-500 rounded-full font-medium shrink-0">
+                                <span className="text-[9px] px-1.5 py-0.5 bg-brand-500/15 text-brand-500 rounded-full font-medium shrink-0">
                                   Principal
                                 </span>
                               )}
                             </div>
                           </button>
                           <button
-                            onClick={() => navigate(`/budgets/${b.id}`)}
-                            className="shrink-0 text-dark-600"
+                            onClick={() => navigate(`/app/budgets/${b.id}`)}
+                            className="shrink-0 text-surface-600 cursor-pointer"
                           >
                             <ChevronRight size={16} />
                           </button>
@@ -161,21 +161,21 @@ export default function Budgets() {
 
                         {/* Resumen */}
                         <button
-                          onClick={() => navigate(`/budgets/${b.id}`)}
-                          className="w-full text-left"
+                          onClick={() => navigate(`/app/budgets/${b.id}`)}
+                          className="w-full text-left cursor-pointer"
                         >
                           <div className="grid grid-cols-3 gap-2 text-center text-xs mb-3">
                             <div>
-                              <p className="text-dark-500">Ingresos</p>
-                              <p className="mono text-emerald">{formatCurrency(summary.income)}</p>
+                              <p className="text-xs text-surface-400 font-medium">Ingresos</p>
+                              <p className="mono text-income">{formatCurrency(summary.income)}</p>
                             </div>
                             <div>
-                              <p className="text-dark-500">Gastos</p>
-                              <p className="mono text-danger">{formatCurrency(summary.expense)}</p>
+                              <p className="text-xs text-surface-400 font-medium">Gastos</p>
+                              <p className="mono text-expense">{formatCurrency(summary.expense)}</p>
                             </div>
                             <div>
-                              <p className="text-dark-500">Balance</p>
-                              <p className={cn('mono', summary.balance >= 0 ? 'text-emerald' : 'text-danger')}>
+                              <p className="text-xs text-surface-400 font-medium">Balance</p>
+                              <p className={cn('mono', summary.balance >= 0 ? 'text-income' : 'text-expense')}>
                                 {formatCurrency(summary.balance)}
                               </p>
                             </div>
@@ -183,18 +183,18 @@ export default function Budgets() {
                           {summary.income > 0 && (
                             <div className="space-y-1">
                               <div className="flex justify-between text-[10px]">
-                                <span className="text-dark-500">{summary.count} líneas</span>
-                                <span className={cn('mono', pct > 100 ? 'text-danger' : 'text-dark-400')}>{pct}% del ingreso</span>
+                                <span className="text-surface-500">{summary.count} líneas</span>
+                                <span className={cn('mono', pct > 100 ? 'text-expense' : 'text-surface-400')}>{pct}% del ingreso</span>
                               </div>
-                              <div className="h-1.5 bg-dark-700/50 rounded-full overflow-hidden">
+                              <div className="h-1.5 bg-surface-800/50 rounded-full overflow-hidden">
                                 <div
-                                  className={cn('h-full rounded-full transition-all', pct >= 100 ? 'bg-danger' : pct >= 80 ? 'bg-warning' : 'bg-emerald')}
+                                  className={cn('h-full rounded-full transition-all', pct >= 100 ? 'bg-expense' : pct >= 80 ? 'bg-warning' : 'bg-income')}
                                   style={{ width: `${Math.min(pct, 100)}%` }}
                                 />
                               </div>
                             </div>
                           )}
-                          {b.notes && <p className="text-[10px] text-dark-500 mt-2">{b.notes}</p>}
+                          {b.notes && <p className="text-[10px] text-surface-500 mt-2">{b.notes}</p>}
                         </button>
                       </div>
                     )

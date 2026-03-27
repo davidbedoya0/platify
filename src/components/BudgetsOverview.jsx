@@ -5,8 +5,8 @@ import { formatCurrency, formatCompact, formatMonth } from '../lib/utils'
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-xl px-3 py-2 text-xs shadow-xl">
-      <p className="text-dark-300 font-semibold mb-1">{label}</p>
+    <div className="bg-surface-800 border border-white/[0.06] rounded-xl px-3 py-2 text-xs shadow-xl">
+      <p className="text-surface-300 font-semibold mb-1">{label}</p>
       {payload.map((p, i) => (
         <p key={i} style={{ color: p.color }}>
           {p.name}: {formatCurrency(p.value)}
@@ -57,31 +57,31 @@ export default function BudgetsOverview({ budgets = [], budgetItems = {} }) {
       {/* Stats cards */}
       {stats && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="glass-card p-3 text-center">
-            <p className="text-[10px] text-dark-500 uppercase tracking-wide">Gasto promedio</p>
-            <p className="mono text-sm text-danger mt-1">{formatCurrency(stats.avgExpense)}</p>
+          <div className="card p-3 text-center">
+            <p className="text-[10px] text-surface-500 uppercase tracking-wide">Gasto promedio</p>
+            <p className="mono text-sm text-expense mt-1">{formatCurrency(stats.avgExpense)}</p>
           </div>
-          <div className="glass-card p-3 text-center">
-            <p className="text-[10px] text-dark-500 uppercase tracking-wide">Ingreso promedio</p>
-            <p className="mono text-sm text-emerald mt-1">{formatCurrency(stats.avgIncome)}</p>
+          <div className="card p-3 text-center">
+            <p className="text-[10px] text-surface-500 uppercase tracking-wide">Ingreso promedio</p>
+            <p className="mono text-sm text-income mt-1">{formatCurrency(stats.avgIncome)}</p>
           </div>
-          <div className="glass-card p-3 text-center">
-            <p className="text-[10px] text-dark-500 uppercase tracking-wide">Balance promedio</p>
-            <p className={`mono text-sm mt-1 ${stats.avgBalance >= 0 ? 'text-emerald' : 'text-danger'}`}>
+          <div className="card p-3 text-center">
+            <p className="text-[10px] text-surface-500 uppercase tracking-wide">Balance promedio</p>
+            <p className={`mono text-sm mt-1 ${stats.avgBalance >= 0 ? 'text-income' : 'text-expense'}`}>
               {formatCurrency(stats.avgBalance)}
             </p>
           </div>
-          <div className="glass-card p-3 text-center">
-            <p className="text-[10px] text-dark-500 uppercase tracking-wide">Meses en positivo</p>
-            <p className="mono text-sm text-plat-500 mt-1">{stats.positiveMonths}/{stats.totalMonths} ({stats.adherence}%)</p>
+          <div className="card p-3 text-center">
+            <p className="text-[10px] text-surface-500 uppercase tracking-wide">Meses en positivo</p>
+            <p className="mono text-sm text-brand-500 mt-1">{stats.positiveMonths}/{stats.totalMonths} ({stats.adherence}%)</p>
           </div>
         </div>
       )}
 
       {/* Gráfica de evolución */}
       {chartData.length >= 2 && (
-        <div className="glass-card p-4">
-          <h3 className="text-sm font-semibold text-dark-300 mb-4">Evolución presupuestaria</h3>
+        <div className="card p-4">
+          <h3 className="text-sm font-semibold text-surface-300 mb-4">Evolución presupuestaria</h3>
           <div className="h-48 lg:h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
@@ -110,12 +110,12 @@ export default function BudgetsOverview({ budgets = [], budgetItems = {} }) {
 
       {/* Mes más caro */}
       {stats && stats.mostExpensive && chartData.length > 1 && (
-        <div className="glass-card p-3 flex items-center justify-between">
+        <div className="card p-3 flex items-center justify-between">
           <div>
-            <p className="text-[10px] text-dark-500 uppercase tracking-wide">Mes con más gastos</p>
-            <p className="text-sm text-dark-200 mt-0.5">{stats.mostExpensive.month}</p>
+            <p className="text-[10px] text-surface-500 uppercase tracking-wide">Mes con más gastos</p>
+            <p className="text-sm text-surface-200 mt-0.5">{stats.mostExpensive.month}</p>
           </div>
-          <p className="mono text-sm text-danger">{formatCurrency(stats.mostExpensive.Gastos)}</p>
+          <p className="mono text-sm text-expense">{formatCurrency(stats.mostExpensive.Gastos)}</p>
         </div>
       )}
     </div>

@@ -133,34 +133,34 @@ export default function Settings() {
   const incomeSubs = subcategories.filter(c => c.type === 'income')
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-3xl mx-auto space-y-6">
+    <div className="px-4 lg:px-8 py-6 max-w-[800px] mx-auto space-y-6">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate('/more')} className="text-dark-400 hover:text-dark-200 lg:hidden"><ArrowLeft size={18} /></button>
+        <button onClick={() => navigate(-1)} className="text-surface-400 hover:text-surface-200 cursor-pointer lg:hidden"><ArrowLeft size={18} /></button>
         <h1 className="text-xl font-bold">Configuración</h1>
       </div>
 
       {/* Categorías */}
       <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <h2 className="text-sm font-semibold text-dark-300">Categorías de gasto</h2>
-          <button onClick={openCreate} className="text-xs text-plat-500"><Plus size={14} className="inline" /> Nueva</button>
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">Categorías de gasto</h2>
+          <button onClick={openCreate} className="text-xs text-brand-500 cursor-pointer"><Plus size={14} className="inline" /> Nueva</button>
         </div>
-        <div className="glass-card divide-y divide-dark-700/30">
+        <div className="card divide-y divide-white/[0.06]">
           {expenseCats.map(cat => (
-            <button key={cat.id} onClick={() => openEdit(cat)} className="w-full flex items-center gap-3 p-3 hover:bg-dark-700/30 text-left">
+            <button key={cat.id} onClick={() => openEdit(cat)} className="w-full flex items-center gap-3 p-3 hover:bg-surface-800/30 text-left cursor-pointer">
               <span className="text-lg" style={{ color: cat.color }}>{cat.icon}</span>
-              <span className="text-sm text-dark-200 flex-1">{cat.name}</span>
+              <span className="text-sm text-surface-200 flex-1">{cat.name}</span>
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color }} />
             </button>
           ))}
         </div>
 
-        <h2 className="text-sm font-semibold text-dark-300 pt-2">Categorías de ingreso</h2>
-        <div className="glass-card divide-y divide-dark-700/30">
+        <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider pt-2">Categorías de ingreso</h2>
+        <div className="card divide-y divide-white/[0.06]">
           {incomeCats.map(cat => (
-            <button key={cat.id} onClick={() => openEdit(cat)} className="w-full flex items-center gap-3 p-3 hover:bg-dark-700/30 text-left">
+            <button key={cat.id} onClick={() => openEdit(cat)} className="w-full flex items-center gap-3 p-3 hover:bg-surface-800/30 text-left cursor-pointer">
               <span className="text-lg" style={{ color: cat.color }}>{cat.icon}</span>
-              <span className="text-sm text-dark-200 flex-1">{cat.name}</span>
+              <span className="text-sm text-surface-200 flex-1">{cat.name}</span>
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color }} />
             </button>
           ))}
@@ -170,50 +170,50 @@ export default function Settings() {
       {/* Subcategorías */}
       <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <h2 className="text-sm font-semibold text-dark-300">Subcategorías de gasto</h2>
-          <button onClick={openSubCreate} className="text-xs text-plat-500"><Plus size={14} className="inline" /> Nueva</button>
+          <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">Subcategorías de gasto</h2>
+          <button onClick={openSubCreate} className="text-xs text-brand-500 cursor-pointer"><Plus size={14} className="inline" /> Nueva</button>
         </div>
         {expenseSubs.length > 0 ? (
-          <div className="glass-card p-3 flex flex-wrap gap-2">
+          <div className="card p-3 flex flex-wrap gap-2">
             {expenseSubs.map(sub => (
-              <button key={sub.id} onClick={() => openSubEdit(sub)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-dark-700/50 bg-dark-800/50 hover:border-dark-600 transition-colors">
+              <button key={sub.id} onClick={() => openSubEdit(sub)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/[0.06] bg-surface-800/50 hover:border-white/[0.08] transition-colors cursor-pointer">
                 <span className="text-sm">{sub.icon}</span>
-                <span className="text-xs text-dark-200">{sub.name}</span>
+                <span className="text-xs text-surface-200">{sub.name}</span>
               </button>
             ))}
           </div>
         ) : (
-          <p className="text-xs text-dark-600">Sin subcategorías de gasto. Ej: Restaurantes, Domicilio, Trabajo...</p>
+          <p className="text-xs text-surface-600">Sin subcategorías de gasto. Ej: Restaurantes, Domicilio, Trabajo...</p>
         )}
 
-        <h2 className="text-sm font-semibold text-dark-300 pt-2">Subcategorías de ingreso</h2>
+        <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider pt-2">Subcategorías de ingreso</h2>
         {incomeSubs.length > 0 ? (
-          <div className="glass-card p-3 flex flex-wrap gap-2">
+          <div className="card p-3 flex flex-wrap gap-2">
             {incomeSubs.map(sub => (
-              <button key={sub.id} onClick={() => openSubEdit(sub)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-dark-700/50 bg-dark-800/50 hover:border-dark-600 transition-colors">
+              <button key={sub.id} onClick={() => openSubEdit(sub)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/[0.06] bg-surface-800/50 hover:border-white/[0.08] transition-colors cursor-pointer">
                 <span className="text-sm">{sub.icon}</span>
-                <span className="text-xs text-dark-200">{sub.name}</span>
+                <span className="text-xs text-surface-200">{sub.name}</span>
               </button>
             ))}
           </div>
         ) : (
-          <p className="text-xs text-dark-600">Sin subcategorías de ingreso.</p>
+          <p className="text-xs text-surface-600">Sin subcategorías de ingreso.</p>
         )}
       </div>
 
       {/* Exportar */}
-      <div className="glass-card p-4">
-        <button onClick={exportCSV} className="w-full flex items-center gap-3 text-left">
-          <Download size={18} className="text-dark-400" />
+      <div className="card p-4">
+        <button onClick={exportCSV} className="w-full flex items-center gap-3 text-left cursor-pointer">
+          <Download size={18} className="text-surface-400" />
           <div>
-            <p className="text-sm text-dark-200">Exportar transacciones a CSV</p>
-            <p className="text-xs text-dark-500">Descarga todas tus transacciones</p>
+            <p className="text-sm text-surface-200">Exportar transacciones a CSV</p>
+            <p className="text-xs text-surface-500">Descarga todas tus transacciones</p>
           </div>
         </button>
       </div>
 
       {/* Info */}
-      <div className="text-center text-xs text-dark-600 pt-4">
+      <div className="text-center text-xs text-surface-600 pt-4">
         <p>Platify v1.0.0</p>
         <p>Finanzas personales en COP</p>
       </div>
@@ -221,56 +221,62 @@ export default function Settings() {
       {/* Modal categoría */}
       <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editCat ? 'Editar categoría' : 'Nueva categoría'}>
         <form onSubmit={handleSave} className="space-y-4">
-          <div><label className="block text-sm text-dark-400 mb-1.5">Nombre</label><input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" /></div>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Tipo</label>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Nombre</label>
+            <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="input" />
+          </div>
+          <div>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Tipo</label>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setForm(f => ({ ...f, type: 'expense' }))} className={cn('flex-1 py-2 text-sm rounded-xl border', form.type === 'expense' ? 'border-danger text-danger bg-danger/10' : 'border-dark-700 text-dark-400')}>Gasto</button>
-              <button type="button" onClick={() => setForm(f => ({ ...f, type: 'income' }))} className={cn('flex-1 py-2 text-sm rounded-xl border', form.type === 'income' ? 'border-emerald text-emerald bg-emerald/10' : 'border-dark-700 text-dark-400')}>Ingreso</button>
+              <button type="button" onClick={() => setForm(f => ({ ...f, type: 'expense' }))} className={cn('flex-1 py-2 text-sm rounded-lg border cursor-pointer', form.type === 'expense' ? 'border-expense text-expense bg-expense/10' : 'border-white/[0.06] text-surface-400')}>Gasto</button>
+              <button type="button" onClick={() => setForm(f => ({ ...f, type: 'income' }))} className={cn('flex-1 py-2 text-sm rounded-lg border cursor-pointer', form.type === 'income' ? 'border-income text-income bg-income/10' : 'border-white/[0.06] text-surface-400')}>Ingreso</button>
             </div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Emoji</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Emoji</label>
             <div className="flex flex-wrap gap-2">{EMOJI_LIST.map(e => (
-              <button key={e} type="button" onClick={() => setForm(f => ({ ...f, icon: e }))} className={`w-9 h-9 rounded-lg flex items-center justify-center text-lg ${form.icon === e ? 'bg-plat-500/20 ring-1 ring-plat-500' : 'bg-dark-800'}`}>{e}</button>
+              <button key={e} type="button" onClick={() => setForm(f => ({ ...f, icon: e }))} className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg cursor-pointer', form.icon === e ? 'bg-brand-500/20 ring-1 ring-brand-500' : 'bg-surface-800')}>{e}</button>
             ))}</div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Color</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Color</label>
             <div className="flex flex-wrap gap-2">{COLOR_LIST.map(c => (
-              <button key={c} type="button" onClick={() => setForm(f => ({ ...f, color: c }))} className={`w-8 h-8 rounded-full ${form.color === c ? 'ring-2 ring-white ring-offset-2 ring-offset-dark-800' : ''}`} style={{ backgroundColor: c }} />
+              <button key={c} type="button" onClick={() => setForm(f => ({ ...f, color: c }))} className={cn('w-8 h-8 rounded-full cursor-pointer', form.color === c ? 'ring-2 ring-white ring-offset-2 ring-offset-surface-800' : '')} style={{ backgroundColor: c }} />
             ))}</div>
           </div>
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl">{editCat ? 'Actualizar' : 'Crear'}</button>
-          {editCat && <button type="button" onClick={() => { if (confirm('¿Eliminar categoría?')) handleDelete(editCat.id) }} className="w-full py-2.5 text-sm text-danger border border-danger/30 rounded-xl hover:bg-danger/10">Eliminar</button>}
+          <button type="submit" className="btn-primary w-full cursor-pointer">{editCat ? 'Actualizar' : 'Crear'}</button>
+          {editCat && <button type="button" onClick={() => { if (confirm('¿Eliminar categoría?')) handleDelete(editCat.id) }} className="w-full py-2.5 text-sm text-expense border border-expense/30 rounded-lg hover:bg-expense/10 cursor-pointer">Eliminar</button>}
         </form>
       </Modal>
 
       {/* Modal subcategoría */}
       <Modal isOpen={showSubModal} onClose={() => setShowSubModal(false)} title={editSub ? 'Editar subcategoría' : 'Nueva subcategoría'}>
         <form onSubmit={handleSubSave} className="space-y-4">
-          <div><label className="block text-sm text-dark-400 mb-1.5">Nombre</label><input type="text" value={subForm.name} onChange={e => setSubForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Restaurantes, Trabajo, Social..." className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" /></div>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Tipo</label>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Nombre</label>
+            <input type="text" value={subForm.name} onChange={e => setSubForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Restaurantes, Trabajo, Social..." className="input" />
+          </div>
+          <div>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Tipo</label>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setSubForm(f => ({ ...f, type: 'expense' }))} className={cn('flex-1 py-2 text-sm rounded-xl border', subForm.type === 'expense' ? 'border-danger text-danger bg-danger/10' : 'border-dark-700 text-dark-400')}>Gasto</button>
-              <button type="button" onClick={() => setSubForm(f => ({ ...f, type: 'income' }))} className={cn('flex-1 py-2 text-sm rounded-xl border', subForm.type === 'income' ? 'border-emerald text-emerald bg-emerald/10' : 'border-dark-700 text-dark-400')}>Ingreso</button>
+              <button type="button" onClick={() => setSubForm(f => ({ ...f, type: 'expense' }))} className={cn('flex-1 py-2 text-sm rounded-lg border cursor-pointer', subForm.type === 'expense' ? 'border-expense text-expense bg-expense/10' : 'border-white/[0.06] text-surface-400')}>Gasto</button>
+              <button type="button" onClick={() => setSubForm(f => ({ ...f, type: 'income' }))} className={cn('flex-1 py-2 text-sm rounded-lg border cursor-pointer', subForm.type === 'income' ? 'border-income text-income bg-income/10' : 'border-white/[0.06] text-surface-400')}>Ingreso</button>
             </div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Emoji</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Emoji</label>
             <div className="flex flex-wrap gap-2">{SUB_EMOJI_LIST.map(e => (
-              <button key={e} type="button" onClick={() => setSubForm(f => ({ ...f, icon: e }))} className={`w-9 h-9 rounded-lg flex items-center justify-center text-lg ${subForm.icon === e ? 'bg-plat-500/20 ring-1 ring-plat-500' : 'bg-dark-800'}`}>{e}</button>
+              <button key={e} type="button" onClick={() => setSubForm(f => ({ ...f, icon: e }))} className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg cursor-pointer', subForm.icon === e ? 'bg-brand-500/20 ring-1 ring-brand-500' : 'bg-surface-800')}>{e}</button>
             ))}</div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Color</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Color</label>
             <div className="flex flex-wrap gap-2">{COLOR_LIST.map(c => (
-              <button key={c} type="button" onClick={() => setSubForm(f => ({ ...f, color: c }))} className={`w-8 h-8 rounded-full ${subForm.color === c ? 'ring-2 ring-white ring-offset-2 ring-offset-dark-800' : ''}`} style={{ backgroundColor: c }} />
+              <button key={c} type="button" onClick={() => setSubForm(f => ({ ...f, color: c }))} className={cn('w-8 h-8 rounded-full cursor-pointer', subForm.color === c ? 'ring-2 ring-white ring-offset-2 ring-offset-surface-800' : '')} style={{ backgroundColor: c }} />
             ))}</div>
           </div>
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl">{editSub ? 'Actualizar' : 'Crear'}</button>
-          {editSub && <button type="button" onClick={() => { if (confirm('¿Eliminar subcategoría?')) handleSubDelete(editSub.id) }} className="w-full py-2.5 text-sm text-danger border border-danger/30 rounded-xl hover:bg-danger/10">Eliminar</button>}
+          <button type="submit" className="btn-primary w-full cursor-pointer">{editSub ? 'Actualizar' : 'Crear'}</button>
+          {editSub && <button type="button" onClick={() => { if (confirm('¿Eliminar subcategoría?')) handleSubDelete(editSub.id) }} className="w-full py-2.5 text-sm text-expense border border-expense/30 rounded-lg hover:bg-expense/10 cursor-pointer">Eliminar</button>}
         </form>
       </Modal>
     </div>

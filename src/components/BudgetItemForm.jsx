@@ -171,14 +171,13 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
     })
   }
 
-  const inputClass = 'w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500'
-  const selectClass = inputClass + ' appearance-none'
+  const selectClass = 'input w-full appearance-none cursor-pointer'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {/* Tipo */}
       <div>
-        <label className="block text-sm text-dark-400 mb-1.5">Tipo</label>
+        <label className="text-xs text-surface-400 font-medium block mb-1.5">Tipo</label>
         <select value={form.type} onChange={e => handleTypeChange(e.target.value)} className={selectClass}>
           {Object.entries(BUDGET_ITEM_TYPES).map(([k, v]) => (
             <option key={k} value={k}>{v}</option>
@@ -189,7 +188,7 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
       {/* ── GASTO FIJO: Selector de gastos fijos existentes ── */}
       {form.type === 'fixed_expense' && fixedExpenses.length > 0 && (
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Seleccionar gasto fijo</label>
+          <label className="text-xs text-surface-400 font-medium block mb-1.5">Seleccionar gasto fijo</label>
           <select
             value={form.fixed_expense_id || ''}
             onChange={e => e.target.value ? handleSelectFixedExpense(e.target.value) : handleTypeChange('fixed_expense')}
@@ -209,7 +208,7 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
       {form.type === 'debt_payment' && (
         <>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Seleccionar deuda</label>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Seleccionar deuda</label>
             {debts.length > 0 ? (
               <select
                 value={form.debt_id || ''}
@@ -224,45 +223,45 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
                 ))}
               </select>
             ) : (
-              <p className="text-xs text-dark-500 py-2">No hay deudas activas registradas</p>
+              <p className="text-xs text-surface-500 py-2">No hay deudas activas registradas</p>
             )}
           </div>
 
           {/* Planes de pago */}
           {form.debt_id && debtPlans.length > 0 && (
             <div>
-              <label className="block text-sm text-dark-400 mb-1.5">Plan de pago</label>
+              <label className="text-xs text-surface-400 font-medium block mb-1.5">Plan de pago</label>
               <div className="space-y-2">
-                <label className="flex items-center gap-2 p-3 rounded-xl border border-dark-700/50 bg-dark-800/50 cursor-pointer hover:border-dark-600 transition-colors">
+                <label className="flex items-center gap-2 p-3 rounded-xl border border-white/[0.06] bg-surface-800/50 cursor-pointer hover:border-white/[0.08] transition-colors">
                   <input
                     type="radio"
                     name="plan"
                     checked={useManualAmount}
                     onChange={() => handleSelectPlan(null)}
-                    className="accent-plat-500"
+                    className="accent-brand-500"
                   />
-                  <span className="text-sm text-dark-300">Monto manual</span>
+                  <span className="text-sm text-surface-300">Monto manual</span>
                 </label>
                 {debtPlans.map(plan => (
                   <label
                     key={plan.id}
-                    className="flex items-center gap-2 p-3 rounded-xl border border-dark-700/50 bg-dark-800/50 cursor-pointer hover:border-dark-600 transition-colors"
+                    className="flex items-center gap-2 p-3 rounded-xl border border-white/[0.06] bg-surface-800/50 cursor-pointer hover:border-white/[0.08] transition-colors"
                   >
                     <input
                       type="radio"
                       name="plan"
                       checked={form.debt_plan_id === plan.id}
                       onChange={() => handleSelectPlan(plan.id)}
-                      className="accent-plat-500"
+                      className="accent-brand-500"
                     />
                     <div className="flex-1">
-                      <span className="text-sm text-dark-200">{plan.name}</span>
-                      <span className="text-xs text-dark-500 ml-2">
+                      <span className="text-sm text-surface-200">{plan.name}</span>
+                      <span className="text-xs text-surface-500 ml-2">
                         ({DEBT_STRATEGIES[plan.strategy]})
                       </span>
                     </div>
                     {plan.monthly_payment && (
-                      <span className="mono text-sm text-dark-300">{formatCurrency(plan.monthly_payment)}/mes</span>
+                      <span className="mono text-sm text-surface-300">{formatCurrency(plan.monthly_payment)}/mes</span>
                     )}
                   </label>
                 ))}
@@ -275,7 +274,7 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
       {/* ── AHORRO: Selector de metas ── */}
       {form.type === 'savings' && savingsGoals.length > 0 && (
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Meta de ahorro</label>
+          <label className="text-xs text-surface-400 font-medium block mb-1.5">Meta de ahorro</label>
           <select
             value={form.savings_goal_id || ''}
             onChange={e => e.target.value ? handleSelectSavingsGoal(e.target.value) : handleTypeChange('savings')}
@@ -294,7 +293,7 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
       {/* ── INGRESO: Selector de ingresos ── */}
       {form.type === 'income' && incomes.length > 0 && (
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Seleccionar ingreso</label>
+          <label className="text-xs text-surface-400 font-medium block mb-1.5">Seleccionar ingreso</label>
           <select
             value={form.income_id || ''}
             onChange={e => e.target.value ? handleSelectIncome(e.target.value) : handleTypeChange('income')}
@@ -313,7 +312,7 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
       {/* ── CATEGORÍA: Para leisure, other, y tipos sin vínculo directo ── */}
       {['leisure', 'other'].includes(form.type) && (
         <div>
-          <label className="block text-sm text-dark-400 mb-1.5">Categoría</label>
+          <label className="text-xs text-surface-400 font-medium block mb-1.5">Categoría</label>
           <select
             value={form.category_id || ''}
             onChange={e => setForm(f => ({ ...f, category_id: e.target.value || null }))}
@@ -329,19 +328,19 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
 
       {/* Concepto (label) */}
       <div>
-        <label className="block text-sm text-dark-400 mb-1.5">Concepto</label>
+        <label className="text-xs text-surface-400 font-medium block mb-1.5">Concepto</label>
         <input
           type="text"
           value={form.label}
           onChange={e => setForm(f => ({ ...f, label: e.target.value }))}
           placeholder="Ej: Arriendo, Cuota crédito..."
-          className={inputClass}
+          className="input w-full"
         />
       </div>
 
       {/* Monto */}
       <div>
-        <label className="block text-sm text-dark-400 mb-1.5">Monto</label>
+        <label className="text-xs text-surface-400 font-medium block mb-1.5">Monto</label>
         <input
           type="number"
           inputMode="numeric"
@@ -349,17 +348,17 @@ export default function BudgetItemForm({ onSubmit, saving, editItem = null }) {
           onChange={e => setForm(f => ({ ...f, amount: e.target.value }))}
           placeholder="0"
           disabled={form.type === 'debt_payment' && !useManualAmount && form.debt_plan_id}
-          className={inputClass + ' mono' + (form.type === 'debt_payment' && !useManualAmount && form.debt_plan_id ? ' opacity-60' : '')}
+          className={'input w-full mono' + (form.type === 'debt_payment' && !useManualAmount && form.debt_plan_id ? ' opacity-60' : '')}
         />
         {form.type === 'debt_payment' && !useManualAmount && form.debt_plan_id && (
-          <p className="text-[11px] text-dark-500 mt-1">Monto definido por el plan de pago seleccionado</p>
+          <p className="text-[11px] text-surface-500 mt-1">Monto definido por el plan de pago seleccionado</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={saving || !form.label || !form.amount}
-        className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl hover:bg-plat-400 transition-colors disabled:opacity-50"
+        className="btn-primary w-full cursor-pointer"
       >
         {saving ? 'Guardando...' : editItem ? 'Actualizar' : 'Agregar'}
       </button>

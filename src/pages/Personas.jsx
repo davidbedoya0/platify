@@ -89,22 +89,22 @@ export default function Personas() {
   }, 0)
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate('/more')} className="text-dark-400 hover:text-dark-200 lg:hidden"><ArrowLeft size={18} /></button>
+        <button onClick={() => navigate(-1)} className="text-surface-400 hover:text-surface-200 cursor-pointer lg:hidden"><ArrowLeft size={18} /></button>
         <h1 className="text-xl font-bold flex-1">Personas</h1>
-        <button onClick={openCreate} className="p-2 bg-plat-500 rounded-xl text-dark-900"><Plus size={20} /></button>
+        <button onClick={openCreate} className="p-2 bg-brand-500 rounded-lg text-surface-900 cursor-pointer"><Plus size={20} /></button>
       </div>
 
       {personas.length > 0 && (
         <div className="grid grid-cols-2 gap-3">
-          <div className="glass-card p-4 text-center">
-            <p className="text-xs text-dark-500">Me deben</p>
-            <p className="mono text-lg text-emerald">{formatCurrency(totalAFavor)}</p>
+          <div className="card p-4 text-center">
+            <p className="text-xs text-surface-400 font-medium">Me deben</p>
+            <p className="mono text-lg text-income">{formatCurrency(totalAFavor)}</p>
           </div>
-          <div className="glass-card p-4 text-center">
-            <p className="text-xs text-dark-500">Debo</p>
-            <p className="mono text-lg text-danger">{formatCurrency(totalEnContra)}</p>
+          <div className="card p-4 text-center">
+            <p className="text-xs text-surface-400 font-medium">Debo</p>
+            <p className="mono text-lg text-expense">{formatCurrency(totalEnContra)}</p>
           </div>
         </div>
       )}
@@ -114,8 +114,8 @@ export default function Personas() {
           {personas.map(persona => {
             const balance = getBalance(persona.id)
             return (
-              <div key={persona.id} className="w-full glass-card p-4 text-left relative">
-                <button onClick={() => navigate(`/personas/${persona.id}`)} className="w-full text-left flex items-center gap-3 pr-8">
+              <div key={persona.id} className="w-full card p-4 text-left relative">
+                <button onClick={() => navigate(`/app/personas/${persona.id}`)} className="w-full text-left flex items-center gap-3 pr-8 cursor-pointer">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
                     style={{ backgroundColor: (persona.color || '#6366f1') + '20' }}
@@ -123,27 +123,27 @@ export default function Personas() {
                     {persona.icon || '👤'}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-dark-100 truncate">{persona.name}</p>
+                    <p className="text-sm font-medium text-surface-100 truncate">{persona.name}</p>
                     {(persona.phone || persona.email) && (
-                      <p className="text-xs text-dark-500 truncate">{persona.phone || persona.email}</p>
+                      <p className="text-xs text-surface-500 truncate">{persona.phone || persona.email}</p>
                     )}
                   </div>
                   <div className="text-right shrink-0">
                     {balance !== 0 ? (
                       <>
-                        <p className={cn('mono text-sm', balance > 0 ? 'text-emerald' : 'text-danger')}>
+                        <p className={cn('mono text-sm', balance > 0 ? 'text-income' : 'text-expense')}>
                           {formatCurrency(Math.abs(balance))}
                         </p>
-                        <p className="text-[10px] text-dark-500">{balance > 0 ? 'A favor' : 'En contra'}</p>
+                        <p className="text-[10px] text-surface-500">{balance > 0 ? 'A favor' : 'En contra'}</p>
                       </>
                     ) : (
-                      <p className="text-xs text-dark-600">Saldado</p>
+                      <p className="text-xs text-surface-600">Saldado</p>
                     )}
                   </div>
                 </button>
                 <button
                   onClick={(e) => openEdit(persona, e)}
-                  className="absolute top-3 right-3 p-1.5 text-dark-600 hover:text-plat-500 transition-colors"
+                  className="absolute top-3 right-3 p-1.5 text-surface-600 hover:text-brand-500 transition-colors cursor-pointer"
                   title="Editar persona"
                 >
                   <Pencil size={14} />
@@ -159,11 +159,11 @@ export default function Personas() {
       <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editItem ? 'Editar persona' : 'Nueva persona'}>
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Nombre</label>
-            <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Juan, Bancolombia..." className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Nombre</label>
+            <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Juan, Bancolombia..." className="input" />
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-2">Icono</label>
+            <label className="text-xs text-surface-400 font-medium block mb-2">Icono</label>
             <div className="flex gap-2 flex-wrap">
               {PERSONA_ICONS.map(icon => (
                 <button
@@ -171,8 +171,8 @@ export default function Personas() {
                   type="button"
                   onClick={() => setForm(f => ({ ...f, icon }))}
                   className={cn(
-                    'w-10 h-10 rounded-xl text-lg flex items-center justify-center transition-colors',
-                    form.icon === icon ? 'bg-plat-500/20 ring-2 ring-plat-500' : 'bg-dark-800 hover:bg-dark-700'
+                    'w-10 h-10 rounded-xl text-lg flex items-center justify-center transition-colors cursor-pointer',
+                    form.icon === icon ? 'bg-brand-500/20 ring-2 ring-brand-500' : 'bg-surface-800 hover:bg-surface-700'
                   )}
                 >
                   {icon}
@@ -182,19 +182,19 @@ export default function Personas() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm text-dark-400 mb-1.5">Telefono</label>
-              <input type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Opcional" className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+              <label className="text-xs text-surface-400 font-medium block mb-1.5">Telefono</label>
+              <input type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Opcional" className="input" />
             </div>
             <div>
-              <label className="block text-sm text-dark-400 mb-1.5">Email</label>
-              <input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="Opcional" className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" />
+              <label className="text-xs text-surface-400 font-medium block mb-1.5">Email</label>
+              <input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="Opcional" className="input" />
             </div>
           </div>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Notas</label>
-            <textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} placeholder="Contexto de la relacion..." rows={2} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500 resize-none" />
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Notas</label>
+            <textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} placeholder="Contexto de la relacion..." rows={2} className="input resize-none" />
           </div>
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl hover:bg-plat-400">{editItem ? 'Actualizar' : 'Crear'}</button>
+          <button type="submit" className="btn-primary w-full cursor-pointer">{editItem ? 'Actualizar' : 'Crear'}</button>
         </form>
       </Modal>
     </div>

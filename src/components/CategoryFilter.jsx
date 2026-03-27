@@ -10,7 +10,6 @@ export default function CategoryFilter({ categories = [], selectedIds = [], onCh
   const noneSelected = selectedIds.length === 0
   const count = allSelected ? categories.length : selectedIds.length
 
-  // Close on click outside
   useEffect(() => {
     function handleClick(e) {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false)
@@ -27,83 +26,65 @@ export default function CategoryFilter({ categories = [], selectedIds = [], onCh
     }
   }
 
-  function selectAll() {
-    onChange(categories.map(c => c.id))
-  }
-
-  function selectNone() {
-    onChange([])
-  }
+  function selectAll() { onChange(categories.map(c => c.id)) }
+  function selectNone() { onChange([]) }
 
   if (!categories.length) return null
 
-  // Summary text
   const summaryText = allSelected
-    ? 'Todas las categorías'
+    ? 'Todas'
     : noneSelected
-      ? 'Ninguna seleccionada'
+      ? 'Ninguna'
       : count === 1
-        ? categories.find(c => selectedIds.includes(c.id))?.name || '1 categoría'
+        ? categories.find(c => selectedIds.includes(c.id))?.name || '1 cat.'
         : `${count} categorías`
 
   return (
     <div ref={ref} className="relative">
-      {/* Trigger button */}
       <button
         onClick={() => setOpen(!open)}
         className={cn(
-          'flex items-center gap-2 px-3 py-1.5 text-xs rounded-xl border transition-colors',
-          open ? 'border-plat-500 text-plat-400' : 'border-dark-700 text-dark-400 hover:border-dark-600'
+          'flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-colors cursor-pointer',
+          open ? 'border-brand-500/40 text-brand-400 bg-brand-500/5' : 'border-white/[0.08] text-surface-300 hover:border-white/[0.15]'
         )}
       >
-        <span className="truncate max-w-[180px]">{summaryText}</span>
-        <ChevronDown size={14} className={cn('transition-transform shrink-0', open && 'rotate-180')} />
+        <span className="truncate max-w-[140px]">{summaryText}</span>
+        <ChevronDown size={13} className={cn('transition-transform shrink-0', open && 'rotate-180')} />
       </button>
 
-      {/* Dropdown */}
       {open && (
-        <div className="absolute z-50 mt-2 left-0 w-64 bg-dark-800 border border-dark-700 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
-          {/* Header actions */}
-          <div className="flex items-center justify-between px-3 py-2 border-b border-dark-700/50">
-            <span className="text-[11px] text-dark-500">Filtrar categorías</span>
+        <div className="absolute z-50 mt-1.5 right-0 w-60 bg-surface-700 border border-white/[0.1] rounded-lg shadow-2xl shadow-black/40 overflow-hidden modal-enter">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.06]">
+            <span className="text-[11px] text-surface-400 font-medium">Filtrar</span>
             <div className="flex gap-2">
-              <button onClick={selectAll} className="text-[11px] text-plat-500 hover:text-plat-400">
-                Todas
-              </button>
-              <span className="text-dark-700">·</span>
-              <button onClick={selectNone} className="text-[11px] text-dark-500 hover:text-dark-400">
-                Ninguna
-              </button>
+              <button onClick={selectAll} className="text-[11px] text-brand-500 hover:text-brand-400 cursor-pointer">Todas</button>
+              <span className="text-surface-500">·</span>
+              <button onClick={selectNone} className="text-[11px] text-surface-400 hover:text-surface-300 cursor-pointer">Ninguna</button>
             </div>
           </div>
 
-          {/* Category list */}
-          <div className="max-h-56 overflow-y-auto py-1">
+          <div className="max-h-52 overflow-y-auto py-1">
             {categories.map(cat => {
               const isSelected = selectedIds.includes(cat.id)
               return (
                 <button
                   key={cat.id}
                   onClick={() => toggleCategory(cat.id)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-dark-700/40 transition-colors text-left"
+                  className="w-full flex items-center gap-2.5 px-3 py-1.5 hover:bg-white/[0.04] transition-colors text-left cursor-pointer"
                 >
                   <div
                     className={cn(
-                      'w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors',
-                      isSelected
-                        ? 'border-plat-500 bg-plat-500'
-                        : 'border-dark-600 bg-dark-900'
+                      'w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 transition-colors',
+                      isSelected ? 'border-brand-500 bg-brand-500' : 'border-surface-500 bg-transparent'
                     )}
                   >
-                    {isSelected && <Check size={10} className="text-dark-900" strokeWidth={3} />}
+                    {isSelected && <Check size={9} className="text-white" strokeWidth={3} />}
                   </div>
                   <div
-                    className="w-5 h-5 rounded-md flex items-center justify-center text-xs shrink-0"
-                    style={{ backgroundColor: (cat.color || '#64748b') + '20' }}
-                  >
-                    {cat.icon}
-                  </div>
-                  <span className={cn('text-sm truncate', isSelected ? 'text-dark-200' : 'text-dark-500')}>
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: cat.color || '#64748b' }}
+                  />
+                  <span className={cn('text-xs truncate', isSelected ? 'text-surface-100' : 'text-surface-400')}>
                     {cat.name}
                   </span>
                 </button>

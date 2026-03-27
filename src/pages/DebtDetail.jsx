@@ -181,7 +181,7 @@ export default function DebtDetail() {
     loadData()
   }
 
-  if (!debt) return <div className="px-4 py-6 text-center text-dark-500">Cargando...</div>
+  if (!debt) return <div className="px-4 lg:px-8 py-6 text-center text-surface-400">Cargando...</div>
 
   const pctPaid = debt.original_amount > 0 ? ((debt.original_amount - debt.current_balance) / debt.original_amount) * 100 : 0
 
@@ -190,64 +190,64 @@ export default function DebtDetail() {
   const txExpense = linkedTx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0)
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-5xl mx-auto space-y-4">
-      <button onClick={() => navigate('/debts')} className="flex items-center gap-2 text-dark-400 hover:text-dark-200">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
+      <button onClick={() => navigate('/app/debts')} className="flex items-center gap-2 text-surface-400 hover:text-surface-200 cursor-pointer">
         <ArrowLeft size={18} /> Deudas
       </button>
 
-      <div className="glass-card p-5">
+      <div className="card p-5">
         <h1 className="text-lg font-bold mb-1">{debt.name}</h1>
-        {debt.creditor && <p className="text-xs text-dark-500 mb-3">{debt.direction === 'owed' ? 'Debo a' : 'Me debe'}: {debt.creditor}</p>}
+        {debt.creditor && <p className="text-xs text-surface-400 mb-3">{debt.direction === 'owed' ? 'Debo a' : 'Me debe'}: {debt.creditor}</p>}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center mb-3">
-          <div><p className="text-xs text-dark-500">Monto original</p><p className="mono text-sm">{formatCurrency(debt.original_amount)}</p></div>
-          <div><p className="text-xs text-dark-500">Saldo actual</p><p className="mono text-sm text-danger">{formatCurrency(debt.current_balance)}</p></div>
-          <div><p className="text-xs text-dark-500">Tasa anual</p><p className="mono text-sm">{debt.interest_rate}%</p></div>
-          <div><p className="text-xs text-dark-500">Pago mínimo</p><p className="mono text-sm">{formatCurrency(debt.min_payment)}</p></div>
+          <div><p className="text-xs text-surface-400 font-medium">Monto original</p><p className="mono text-sm">{formatCurrency(debt.original_amount)}</p></div>
+          <div><p className="text-xs text-surface-400 font-medium">Saldo actual</p><p className="mono text-sm text-expense">{formatCurrency(debt.current_balance)}</p></div>
+          <div><p className="text-xs text-surface-400 font-medium">Tasa anual</p><p className="mono text-sm">{debt.interest_rate}%</p></div>
+          <div><p className="text-xs text-surface-400 font-medium">Pago mínimo</p><p className="mono text-sm">{formatCurrency(debt.min_payment)}</p></div>
         </div>
-        <div className="h-2 bg-dark-700/50 rounded-full overflow-hidden">
-          <div className="h-full bg-plat-500 rounded-full" style={{ width: `${pctPaid}%` }} />
+        <div className="h-2 bg-surface-800/50 rounded-full overflow-hidden">
+          <div className="h-full bg-brand-500 rounded-full" style={{ width: `${pctPaid}%` }} />
         </div>
-        <p className="text-xs text-dark-500 mt-1 text-center">{Math.round(pctPaid)}% pagado</p>
+        <p className="text-xs text-surface-400 mt-1 text-center">{Math.round(pctPaid)}% pagado</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-dark-800 rounded-xl p-1">
+      <div className="flex gap-1 bg-surface-800 rounded-xl p-1">
         {['resumen', 'planes', 'pagos', 'movimientos'].map(t => (
-          <button key={t} onClick={() => setTab(t)} className={cn('flex-1 py-2 text-xs sm:text-sm rounded-lg capitalize', tab === t ? 'bg-dark-700 text-dark-100 font-semibold' : 'text-dark-500')}>
+          <button key={t} onClick={() => setTab(t)} className={cn('flex-1 py-2 text-xs sm:text-sm rounded-lg capitalize cursor-pointer', tab === t ? 'bg-surface-700 text-surface-50 font-semibold' : 'text-surface-400')}>
             {t}
           </button>
         ))}
       </div>
 
       {tab === 'resumen' && (
-        <div className="glass-card p-4 space-y-3">
-          <p className="text-sm text-dark-300">Total pagado: <span className="mono text-emerald">{formatCurrency(debt.original_amount - debt.current_balance)}</span></p>
-          <p className="text-sm text-dark-300">Pagos realizados: <span className="mono">{payments.length}</span></p>
+        <div className="card p-4 space-y-3">
+          <p className="text-sm text-surface-300">Total pagado: <span className="mono text-income">{formatCurrency(debt.original_amount - debt.current_balance)}</span></p>
+          <p className="text-sm text-surface-300">Pagos realizados: <span className="mono">{payments.length}</span></p>
           {linkedTx.length > 0 && (
             <>
-              <div className="border-t border-dark-700/30 pt-3">
-                <p className="text-xs text-dark-500 uppercase tracking-wide mb-2">Impacto en cuentas</p>
+              <div className="border-t border-white/[0.06] pt-3">
+                <p className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-2">Impacto en cuentas</p>
                 <div className="grid grid-cols-2 gap-3 text-center">
-                  <div className="bg-dark-800/50 rounded-xl p-2">
-                    <p className="text-[10px] text-dark-500">Ingresos</p>
-                    <p className="mono text-sm text-emerald">{formatCurrency(txIncome)}</p>
+                  <div className="bg-surface-800/50 rounded-xl p-2">
+                    <p className="text-[10px] text-surface-400">Ingresos</p>
+                    <p className="mono text-sm text-income">{formatCurrency(txIncome)}</p>
                   </div>
-                  <div className="bg-dark-800/50 rounded-xl p-2">
-                    <p className="text-[10px] text-dark-500">Gastos</p>
-                    <p className="mono text-sm text-danger">{formatCurrency(txExpense)}</p>
+                  <div className="bg-surface-800/50 rounded-xl p-2">
+                    <p className="text-[10px] text-surface-400">Gastos</p>
+                    <p className="mono text-sm text-expense">{formatCurrency(txExpense)}</p>
                   </div>
                 </div>
               </div>
-              <p className="text-xs text-dark-500">{linkedTx.length} movimiento{linkedTx.length !== 1 ? 's' : ''} en cuentas vinculado{linkedTx.length !== 1 ? 's' : ''}</p>
+              <p className="text-xs text-surface-400">{linkedTx.length} movimiento{linkedTx.length !== 1 ? 's' : ''} en cuentas vinculado{linkedTx.length !== 1 ? 's' : ''}</p>
             </>
           )}
-          {debt.notes && <p className="text-sm text-dark-500">{debt.notes}</p>}
+          {debt.notes && <p className="text-sm text-surface-400">{debt.notes}</p>}
         </div>
       )}
 
       {tab === 'planes' && (
         <div className="space-y-3">
-          <button onClick={() => setShowPlanModal(true)} className="w-full py-2.5 text-sm text-plat-500 border border-plat-500/30 rounded-xl hover:bg-plat-500/10">
+          <button onClick={() => setShowPlanModal(true)} className="w-full py-2.5 text-sm text-brand-500 border border-brand-500/30 rounded-xl hover:bg-brand-500/10 cursor-pointer">
             <Plus size={16} className="inline mr-1" /> Crear plan
           </button>
           {plans.map(plan => {
@@ -261,15 +261,15 @@ export default function DebtDetail() {
             })
             const totalInterest = schedule.reduce((s, r) => s + r.interes, 0)
             return (
-              <div key={plan.id} className="glass-card p-4 space-y-3">
+              <div key={plan.id} className="card p-4 space-y-3">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-sm font-semibold text-dark-100">{plan.name}</h3>
-                  <span className="text-xs text-dark-500">{DEBT_STRATEGIES[plan.strategy]}</span>
+                  <h3 className="text-sm font-semibold text-surface-50">{plan.name}</h3>
+                  <span className="text-xs text-surface-400">{DEBT_STRATEGIES[plan.strategy]}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div><p className="text-dark-500">Cuotas</p><p className="mono text-dark-200">{schedule.length}</p></div>
-                  <div><p className="text-dark-500">Cuota mensual</p><p className="mono text-dark-200">{formatCurrency(schedule[0]?.cuotaTotal)}</p></div>
-                  <div><p className="text-dark-500">Total intereses</p><p className="mono text-danger">{formatCurrency(totalInterest)}</p></div>
+                  <div><p className="text-surface-400">Cuotas</p><p className="mono text-surface-200">{schedule.length}</p></div>
+                  <div><p className="text-surface-400">Cuota mensual</p><p className="mono text-surface-200">{formatCurrency(schedule[0]?.cuotaTotal)}</p></div>
+                  <div><p className="text-surface-400">Total intereses</p><p className="mono text-expense">{formatCurrency(totalInterest)}</p></div>
                 </div>
                 <AmortizationTable schedule={schedule} />
               </div>
@@ -280,17 +280,17 @@ export default function DebtDetail() {
 
       {tab === 'pagos' && (
         <div className="space-y-3">
-          <button onClick={() => setShowPayModal(true)} className="w-full py-2.5 text-sm text-plat-500 border border-plat-500/30 rounded-xl hover:bg-plat-500/10">
+          <button onClick={() => setShowPayModal(true)} className="w-full py-2.5 text-sm text-brand-500 border border-brand-500/30 rounded-xl hover:bg-brand-500/10 cursor-pointer">
             <Plus size={16} className="inline mr-1" /> Registrar pago
           </button>
           {payments.map(p => (
-            <button key={p.id} onClick={() => setSelectedPayment(p)} className="w-full glass-card p-3 flex items-center justify-between text-left hover:bg-dark-800/50 transition-colors">
+            <button key={p.id} onClick={() => setSelectedPayment(p)} className="w-full card p-3 flex items-center justify-between text-left hover:bg-surface-800/50 transition-colors cursor-pointer">
               <div>
-                <p className="text-sm text-dark-200">{formatDateLong(p.date)}</p>
-                <p className="text-xs text-dark-500">Capital: {formatCurrency(p.principal)} · Interés: {formatCurrency(p.interest)}</p>
-                {p.account && <p className="text-xs text-dark-600">{p.account.name}</p>}
+                <p className="text-sm text-surface-200">{formatDateLong(p.date)}</p>
+                <p className="text-xs text-surface-400">Capital: {formatCurrency(p.principal)} · Interés: {formatCurrency(p.interest)}</p>
+                {p.account && <p className="text-xs text-surface-500">{p.account.name}</p>}
               </div>
-              <span className="mono text-sm text-emerald">{formatCurrency(p.amount)}</span>
+              <span className="mono text-sm text-income">{formatCurrency(p.amount)}</span>
             </button>
           ))}
         </div>
@@ -298,20 +298,20 @@ export default function DebtDetail() {
 
       {tab === 'movimientos' && (
         <div className="space-y-3">
-          <p className="text-xs text-dark-500">
+          <p className="text-xs text-surface-400">
             Transacciones en tus cuentas generadas por esta deuda. Se reflejan en el historial y en el balance de cada cuenta.
           </p>
 
           {linkedTx.length > 0 ? (
-            <div className="glass-card divide-y divide-dark-700/30">
+            <div className="card divide-y divide-white/[0.06]">
               {linkedTx.map(tx => (
-                <div key={tx.id} className="flex items-center gap-3 p-3 hover:bg-dark-800/50 transition-colors">
-                  <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0', tx.type === 'income' ? 'bg-emerald/15 text-emerald' : 'bg-danger/15 text-danger')}>
+                <div key={tx.id} className="flex items-center gap-3 p-3 hover:bg-surface-800/50 transition-colors">
+                  <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0', tx.type === 'income' ? 'bg-income/15 text-income' : 'bg-expense/15 text-expense')}>
                     {tx.type === 'income' ? '+' : '-'}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-dark-100 truncate">{tx.description || 'Movimiento'}</p>
-                    <p className="text-xs text-dark-500">{tx.account?.name} · {formatDateLong(tx.date)}</p>
+                    <p className="text-sm text-surface-50 truncate">{tx.description || 'Movimiento'}</p>
+                    <p className="text-xs text-surface-400">{tx.account?.name} · {formatDateLong(tx.date)}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={cn('mono text-sm', getTransactionColor(tx.type))}>
@@ -319,7 +319,7 @@ export default function DebtDetail() {
                     </span>
                     <button
                       onClick={() => setSelectedTx(tx)}
-                      className="p-1.5 text-dark-600 hover:text-danger transition-colors"
+                      className="p-1.5 text-surface-500 hover:text-expense transition-colors cursor-pointer"
                       title="Eliminar movimiento"
                     >
                       <Trash2 size={14} />
@@ -329,9 +329,9 @@ export default function DebtDetail() {
               ))}
             </div>
           ) : (
-            <div className="glass-card p-6 text-center">
-              <p className="text-sm text-dark-500">No hay movimientos vinculados</p>
-              <p className="text-xs text-dark-600 mt-1">Los movimientos se crean automáticamente al registrar pagos con una cuenta seleccionada</p>
+            <div className="card p-6 text-center">
+              <p className="text-sm text-surface-400">No hay movimientos vinculados</p>
+              <p className="text-xs text-surface-500 mt-1">Los movimientos se crean automáticamente al registrar pagos con una cuenta seleccionada</p>
             </div>
           )}
         </div>
@@ -340,30 +340,30 @@ export default function DebtDetail() {
       {/* Modal plan */}
       <Modal isOpen={showPlanModal} onClose={() => setShowPlanModal(false)} title="Nuevo plan de pago">
         <form onSubmit={handleCreatePlan} className="space-y-4">
-          <div><label className="block text-sm text-dark-400 mb-1.5">Nombre del plan</label><input type="text" value={planForm.name} onChange={e => setPlanForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Plan agresivo" className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+          <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Nombre del plan</label><input type="text" value={planForm.name} onChange={e => setPlanForm(f => ({ ...f, name: e.target.value }))} placeholder="Ej: Plan agresivo" className="input w-full" /></div>
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Estrategia</label>
-            <select value={planForm.strategy} onChange={e => setPlanForm(f => ({ ...f, strategy: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500">
+            <label className="block text-xs text-surface-400 font-medium mb-1.5">Estrategia</label>
+            <select value={planForm.strategy} onChange={e => setPlanForm(f => ({ ...f, strategy: e.target.value }))} className="input w-full">
               {Object.entries(DEBT_STRATEGIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
-          {planForm.strategy === 'fixed_payment' && <div><label className="block text-sm text-dark-400 mb-1.5">Cuota mensual</label><input type="number" inputMode="numeric" value={planForm.monthly_payment} onChange={e => setPlanForm(f => ({ ...f, monthly_payment: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>}
-          {planForm.strategy === 'fixed_term' && <div><label className="block text-sm text-dark-400 mb-1.5">Meses</label><input type="number" inputMode="numeric" value={planForm.target_months} onChange={e => setPlanForm(f => ({ ...f, target_months: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>}
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl">Crear plan</button>
+          {planForm.strategy === 'fixed_payment' && <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Cuota mensual</label><input type="number" inputMode="numeric" value={planForm.monthly_payment} onChange={e => setPlanForm(f => ({ ...f, monthly_payment: e.target.value }))} className="input w-full mono" /></div>}
+          {planForm.strategy === 'fixed_term' && <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Meses</label><input type="number" inputMode="numeric" value={planForm.target_months} onChange={e => setPlanForm(f => ({ ...f, target_months: e.target.value }))} className="input w-full mono" /></div>}
+          <button type="submit" className="btn-primary w-full cursor-pointer">Crear plan</button>
         </form>
       </Modal>
 
       {/* Modal pago */}
       <Modal isOpen={showPayModal} onClose={() => setShowPayModal(false)} title="Registrar pago">
         <form onSubmit={handlePay} className="space-y-4">
-          <div><label className="block text-sm text-dark-400 mb-1.5">Monto total</label><input type="number" inputMode="numeric" value={payForm.amount} onChange={e => setPayForm(f => ({ ...f, amount: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+          <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Monto total</label><input type="number" inputMode="numeric" value={payForm.amount} onChange={e => setPayForm(f => ({ ...f, amount: e.target.value }))} className="input w-full mono" /></div>
           <div className="grid grid-cols-2 gap-3">
-            <div><label className="block text-sm text-dark-400 mb-1.5">Capital</label><input type="number" inputMode="numeric" value={payForm.principal} onChange={e => setPayForm(f => ({ ...f, principal: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
-            <div><label className="block text-sm text-dark-400 mb-1.5">Interés</label><input type="number" inputMode="numeric" value={payForm.interest} onChange={e => setPayForm(f => ({ ...f, interest: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+            <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Capital</label><input type="number" inputMode="numeric" value={payForm.principal} onChange={e => setPayForm(f => ({ ...f, principal: e.target.value }))} className="input w-full mono" /></div>
+            <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Interés</label><input type="number" inputMode="numeric" value={payForm.interest} onChange={e => setPayForm(f => ({ ...f, interest: e.target.value }))} className="input w-full mono" /></div>
           </div>
           <AccountSelector accounts={accounts} selectedId={payForm.account_id} onChange={v => setPayForm(f => ({ ...f, account_id: v }))} label="Cuenta (genera movimiento automático)" />
-          <div><label className="block text-sm text-dark-400 mb-1.5">Fecha</label><input type="date" value={payForm.date} onChange={e => setPayForm(f => ({ ...f, date: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" /></div>
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl">Registrar pago</button>
+          <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Fecha</label><input type="date" value={payForm.date} onChange={e => setPayForm(f => ({ ...f, date: e.target.value }))} className="input w-full" /></div>
+          <button type="submit" className="btn-primary w-full cursor-pointer">Registrar pago</button>
         </form>
       </Modal>
 
@@ -375,15 +375,15 @@ export default function DebtDetail() {
               <p className={cn('mono text-2xl', getTransactionColor(selectedTx.type))}>
                 {getTransactionSign(selectedTx.type)}{formatCurrency(selectedTx.amount)}
               </p>
-              <p className="text-sm text-dark-400 mt-1">{selectedTx.description}</p>
-              <p className="text-xs text-dark-500 mt-1">{selectedTx.account?.name} · {formatDateLong(selectedTx.date)}</p>
+              <p className="text-sm text-surface-300 mt-1">{selectedTx.description}</p>
+              <p className="text-xs text-surface-400 mt-1">{selectedTx.account?.name} · {formatDateLong(selectedTx.date)}</p>
             </div>
-            <p className="text-xs text-dark-500 text-center">
+            <p className="text-xs text-surface-400 text-center">
               Esto eliminará el movimiento de la cuenta. El pago de deuda asociado NO se eliminará.
             </p>
             <button
               onClick={() => { if (confirm('¿Eliminar este movimiento?')) handleDeleteTx(selectedTx.id) }}
-              className="w-full py-2.5 text-sm text-danger border border-danger/30 rounded-xl hover:bg-danger/10"
+              className="w-full py-2.5 text-sm text-expense border border-expense/30 rounded-xl hover:bg-expense/10 cursor-pointer"
             >
               Eliminar movimiento
             </button>
@@ -396,29 +396,29 @@ export default function DebtDetail() {
         {selectedPayment && !editPayMode && (
           <div className="space-y-4">
             <div className="text-center">
-              <p className="mono text-2xl text-emerald">{formatCurrency(selectedPayment.amount)}</p>
-              <p className="text-xs text-dark-500 mt-1">{formatDateLong(selectedPayment.date)}</p>
+              <p className="mono text-2xl text-income">{formatCurrency(selectedPayment.amount)}</p>
+              <p className="text-xs text-surface-400 mt-1">{formatDateLong(selectedPayment.date)}</p>
             </div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between"><span className="text-dark-500">Capital</span><span className="mono text-dark-200">{formatCurrency(selectedPayment.principal)}</span></div>
-              <div className="flex justify-between"><span className="text-dark-500">Interés</span><span className="mono text-dark-200">{formatCurrency(selectedPayment.interest)}</span></div>
+              <div className="flex justify-between"><span className="text-surface-400">Capital</span><span className="mono text-surface-200">{formatCurrency(selectedPayment.principal)}</span></div>
+              <div className="flex justify-between"><span className="text-surface-400">Interés</span><span className="mono text-surface-200">{formatCurrency(selectedPayment.interest)}</span></div>
               {selectedPayment.account && (
-                <div className="flex justify-between"><span className="text-dark-500">Cuenta</span><span className="text-dark-200">{selectedPayment.account.name}</span></div>
+                <div className="flex justify-between"><span className="text-surface-400">Cuenta</span><span className="text-surface-200">{selectedPayment.account.name}</span></div>
               )}
             </div>
-            <p className="text-xs text-dark-600 text-center">
+            <p className="text-xs text-surface-500 text-center">
               Al eliminar, se restaurará el saldo de la deuda y se eliminará la transacción asociada.
             </p>
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => openPayEdit(selectedPayment)}
-                className="py-2.5 text-sm text-plat-500 border border-plat-500/30 rounded-xl hover:bg-plat-500/10 flex items-center justify-center gap-1.5"
+                className="py-2.5 text-sm text-brand-500 border border-brand-500/30 rounded-xl hover:bg-brand-500/10 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Pencil size={14} /> Editar
               </button>
               <button
                 onClick={() => { if (confirm('¿Eliminar este pago? Se restaurará el saldo de la deuda.')) handleDeletePayment(selectedPayment) }}
-                className="py-2.5 text-sm text-danger border border-danger/30 rounded-xl hover:bg-danger/10"
+                className="py-2.5 text-sm text-expense border border-expense/30 rounded-xl hover:bg-expense/10 cursor-pointer"
               >
                 Eliminar
               </button>
@@ -429,18 +429,18 @@ export default function DebtDetail() {
         {selectedPayment && editPayMode && editPayForm && (
           <form onSubmit={handleSavePayEdit} className="space-y-4">
             <div>
-              <label className="block text-sm text-dark-400 mb-1.5">Monto total</label>
-              <input type="number" inputMode="numeric" value={editPayForm.amount} onChange={e => setEditPayForm(f => ({ ...f, amount: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" />
+              <label className="block text-xs text-surface-400 font-medium mb-1.5">Monto total</label>
+              <input type="number" inputMode="numeric" value={editPayForm.amount} onChange={e => setEditPayForm(f => ({ ...f, amount: e.target.value }))} className="input w-full mono" />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div><label className="block text-sm text-dark-400 mb-1.5">Capital</label><input type="number" inputMode="numeric" value={editPayForm.principal} onChange={e => setEditPayForm(f => ({ ...f, principal: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
-              <div><label className="block text-sm text-dark-400 mb-1.5">Interés</label><input type="number" inputMode="numeric" value={editPayForm.interest} onChange={e => setEditPayForm(f => ({ ...f, interest: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+              <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Capital</label><input type="number" inputMode="numeric" value={editPayForm.principal} onChange={e => setEditPayForm(f => ({ ...f, principal: e.target.value }))} className="input w-full mono" /></div>
+              <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Interés</label><input type="number" inputMode="numeric" value={editPayForm.interest} onChange={e => setEditPayForm(f => ({ ...f, interest: e.target.value }))} className="input w-full mono" /></div>
             </div>
             <AccountSelector accounts={accounts} selectedId={editPayForm.account_id} onChange={v => setEditPayForm(f => ({ ...f, account_id: v }))} label="Cuenta" />
-            <div><label className="block text-sm text-dark-400 mb-1.5">Fecha</label><input type="date" value={editPayForm.date} onChange={e => setEditPayForm(f => ({ ...f, date: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+            <div><label className="block text-xs text-surface-400 font-medium mb-1.5">Fecha</label><input type="date" value={editPayForm.date} onChange={e => setEditPayForm(f => ({ ...f, date: e.target.value }))} className="input w-full" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => setEditPayMode(false)} className="py-2.5 text-sm text-dark-400 border border-dark-700 rounded-xl hover:bg-dark-800">Cancelar</button>
-              <button type="submit" className="py-2.5 text-sm bg-plat-500 text-dark-900 font-bold rounded-xl hover:bg-plat-400">Guardar</button>
+              <button type="button" onClick={() => setEditPayMode(false)} className="btn-secondary cursor-pointer">Cancelar</button>
+              <button type="submit" className="btn-primary cursor-pointer">Guardar</button>
             </div>
           </form>
         )}

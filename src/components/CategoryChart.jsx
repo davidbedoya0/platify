@@ -5,9 +5,9 @@ const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.[0]) return null
   const { name, value } = payload[0]
   return (
-    <div className="glass-card px-3 py-2 text-xs">
-      <p className="text-dark-300">{name}</p>
-      <p className="mono text-dark-100">{formatCurrency(value)}</p>
+    <div className="bg-bg-overlay border border-border-default rounded-xl px-3 py-2 text-xs shadow-xl shadow-black/40">
+      <p className="text-text-tertiary mb-0.5">{name}</p>
+      <p className="mono text-text-primary font-semibold">{formatCurrency(value)}</p>
     </div>
   )
 }
@@ -26,14 +26,12 @@ export default function CategoryChart({ data = [] }) {
 
   if (!data.length) return null
 
-  // Inner ring data: categories
   const innerData = data.map(d => ({
     name: d.name,
     value: d.value,
     color: d.color || '#64748b',
   }))
 
-  // Outer ring data: subcategories
   const outerData = []
   data.forEach(cat => {
     const catColor = cat.color || '#64748b'
@@ -45,7 +43,6 @@ export default function CategoryChart({ data = [] }) {
           color: lightenColor(catColor, 0.15 + i * 0.1),
         })
       })
-      // Remainder without subcategory
       const subTotal = cat.subcategories.reduce((s, sub) => s + sub.value, 0)
       const remainder = cat.value - subTotal
       if (remainder > 0) {
@@ -56,7 +53,6 @@ export default function CategoryChart({ data = [] }) {
         })
       }
     } else {
-      // No subcategories — fill outer ring with same category
       outerData.push({
         name: cat.name,
         value: cat.value,
@@ -72,7 +68,6 @@ export default function CategoryChart({ data = [] }) {
       <div className="w-full h-56 relative">
         <ResponsiveContainer>
           <PieChart>
-            {/* Inner ring: categories */}
             <Pie
               data={innerData}
               cx="50%"
@@ -81,12 +76,12 @@ export default function CategoryChart({ data = [] }) {
               outerRadius={hasSubcategories ? 60 : 80}
               paddingAngle={2}
               dataKey="value"
+              stroke="none"
             >
               {innerData.map((entry, i) => (
                 <Cell key={i} fill={entry.color} />
               ))}
             </Pie>
-            {/* Outer ring: subcategories (only if there are subcategories) */}
             {hasSubcategories && (
               <Pie
                 data={outerData}
@@ -96,6 +91,7 @@ export default function CategoryChart({ data = [] }) {
                 outerRadius={85}
                 paddingAngle={1}
                 dataKey="value"
+                stroke="none"
               >
                 {outerData.map((entry, i) => (
                   <Cell key={i} fill={entry.color} />
@@ -105,22 +101,21 @@ export default function CategoryChart({ data = [] }) {
             <Tooltip content={<CustomTooltip />} />
           </PieChart>
         </ResponsiveContainer>
-        {/* Centro */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="text-center">
-            <p className="text-xs text-dark-500">Total</p>
-            <p className="mono text-sm text-dark-100">{formatCurrency(total)}</p>
+            <p className="text-[10px] text-text-muted uppercase tracking-wider">Total</p>
+            <p className="mono text-sm text-text-primary">{formatCurrency(total)}</p>
           </div>
         </div>
       </div>
 
-      {/* Leyenda */}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-1 mt-2 w-full max-w-xs">
+      {/* Legend */}
+      <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 mt-3 w-full max-w-sm">
         {data.map((d, i) => (
           <div key={i} className="flex items-center gap-2 text-xs">
-            <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
-            <span className="text-dark-400 truncate">{d.name}</span>
-            <span className="mono text-dark-300 ml-auto">{total > 0 ? Math.round(d.value / total * 100) : 0}%</span>
+            <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
+            <span className="text-text-secondary truncate flex-1">{d.name}</span>
+            <span className="mono text-text-primary text-[11px]">{total > 0 ? Math.round(d.value / total * 100) : 0}%</span>
           </div>
         ))}
       </div>

@@ -47,7 +47,7 @@ export default function InvestmentDetail() {
     loadData()
   }
 
-  if (!inv) return <div className="px-4 py-6 text-center text-dark-500">Cargando...</div>
+  if (!inv) return <div className="px-4 lg:px-8 py-6 text-center text-surface-400">Cargando...</div>
 
   const ret = Number(inv.current_value) - Number(inv.initial_amount)
   const retPct = Number(inv.initial_amount) > 0 ? (ret / Number(inv.initial_amount)) * 100 : 0
@@ -60,78 +60,101 @@ export default function InvestmentDetail() {
   })
 
   return (
-    <div className="px-4 py-6 max-w-lg lg:max-w-3xl mx-auto space-y-4">
-      <button onClick={() => navigate('/investments')} className="flex items-center gap-2 text-dark-400 hover:text-dark-200">
+    <div className="px-4 lg:px-8 py-6 max-w-[1200px] mx-auto space-y-4">
+      <button onClick={() => navigate('/app/investments')} className="flex items-center gap-2 text-surface-400 hover:text-surface-200 cursor-pointer">
         <ArrowLeft size={18} /> Inversiones
       </button>
 
-      <div className="glass-card p-5 text-center space-y-2">
-        <h1 className="text-lg font-bold">{inv.name}</h1>
-        <p className="text-xs text-dark-500">{INVESTMENT_TYPES[inv.type]} {inv.institution ? `· ${inv.institution}` : ''}</p>
-        <p className="mono text-2xl text-dark-100">{formatCurrency(inv.current_value)}</p>
-        <p className={`mono text-sm ${ret >= 0 ? 'text-emerald' : 'text-danger'}`}>
-          {ret >= 0 ? '+' : ''}{formatCurrency(ret)} ({formatPercent(retPct)})
-        </p>
-        <div className="grid grid-cols-2 gap-4 pt-3 text-xs text-center">
-          <div><p className="text-dark-500">Capital invertido</p><p className="mono text-dark-300">{formatCurrency(inv.initial_amount)}</p></div>
-          <div><p className="text-dark-500">Tasa esperada</p><p className="mono text-dark-300">{inv.expected_rate ? `${inv.expected_rate}% anual` : '-'}</p></div>
+      <div className="lg:grid lg:grid-cols-3 lg:gap-6">
+        {/* Main info column */}
+        <div className="lg:col-span-2 space-y-4">
+          <div className="card p-5 text-center space-y-2">
+            <h1 className="text-lg font-bold text-surface-50">{inv.name}</h1>
+            <p className="text-xs text-surface-400">{INVESTMENT_TYPES[inv.type]} {inv.institution ? `· ${inv.institution}` : ''}</p>
+            <p className="mono text-2xl text-surface-100">{formatCurrency(inv.current_value)}</p>
+            <p className={`mono text-sm ${ret >= 0 ? 'text-income' : 'text-expense'}`}>
+              {ret >= 0 ? '+' : ''}{formatCurrency(ret)} ({formatPercent(retPct)})
+            </p>
+            <div className="grid grid-cols-2 gap-4 pt-3 text-xs text-center">
+              <div>
+                <p className="text-xs text-surface-400 font-medium">Capital invertido</p>
+                <p className="mono text-surface-300">{formatCurrency(inv.initial_amount)}</p>
+              </div>
+              <div>
+                <p className="text-xs text-surface-400 font-medium">Tasa esperada</p>
+                <p className="mono text-surface-300">{inv.expected_rate ? `${inv.expected_rate}% anual` : '-'}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Projection */}
+          {inv.expected_rate > 0 && (
+            <div className="card p-4 space-y-3">
+              <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider">Proyección</h2>
+              <div className="flex items-center gap-2">
+                <label className="text-xs text-surface-400">Horizonte:</label>
+                <select value={simMonths} onChange={e => setSimMonths(Number(e.target.value))} className="input text-xs px-2 py-1">
+                  <option value={6}>6 meses</option>
+                  <option value={12}>1 año</option>
+                  <option value={24}>2 años</option>
+                  <option value={60}>5 años</option>
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-center text-xs">
+                <div>
+                  <p className="text-xs text-surface-400 font-medium">Valor futuro</p>
+                  <p className="mono text-income">{formatCurrency(sim.finalValue)}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-surface-400 font-medium">Ganancia estimada</p>
+                  <p className="mono text-income">{formatCurrency(sim.totalInterest)}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <button onClick={() => setShowModal(true)} className="btn-secondary w-full cursor-pointer">
+            <Plus size={16} className="inline mr-1" /> Registrar movimiento
+          </button>
+        </div>
+
+        {/* Movements sidebar */}
+        <div className="mt-4 lg:mt-0">
+          {movements.length > 0 && (
+            <div className="card p-4 space-y-2">
+              <h2 className="text-xs font-medium text-surface-400 uppercase tracking-wider mb-2">Movimientos</h2>
+              {movements.map(m => (
+                <div key={m.id} className="flex items-center justify-between py-2 border-b border-white/[0.06] last:border-0">
+                  <div>
+                    <p className="text-sm text-surface-200 capitalize">{m.type === 'deposit' ? 'Depósito' : m.type === 'withdrawal' ? 'Retiro' : 'Valuación'}</p>
+                    <p className="text-xs text-surface-400">{m.date}{m.notes ? ` · ${m.notes}` : ''}</p>
+                  </div>
+                  <span className={`mono text-sm ${m.type === 'withdrawal' ? 'text-expense' : 'text-income'}`}>
+                    {m.type === 'withdrawal' ? '-' : '+'}{formatCurrency(m.amount)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Simulación */}
-      {inv.expected_rate > 0 && (
-        <div className="glass-card p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-dark-300">Proyección</h2>
-          <div className="flex items-center gap-2">
-            <label className="text-xs text-dark-500">Horizonte:</label>
-            <select value={simMonths} onChange={e => setSimMonths(Number(e.target.value))} className="bg-dark-900 border border-dark-700 rounded-lg px-2 py-1 text-xs text-dark-100">
-              <option value={6}>6 meses</option>
-              <option value={12}>1 año</option>
-              <option value={24}>2 años</option>
-              <option value={60}>5 años</option>
-            </select>
-          </div>
-          <div className="grid grid-cols-2 gap-3 text-center text-xs">
-            <div><p className="text-dark-500">Valor futuro</p><p className="mono text-emerald">{formatCurrency(sim.finalValue)}</p></div>
-            <div><p className="text-dark-500">Ganancia estimada</p><p className="mono text-emerald">{formatCurrency(sim.totalInterest)}</p></div>
-          </div>
-        </div>
-      )}
-
-      <button onClick={() => setShowModal(true)} className="w-full py-2.5 text-sm text-plat-500 border border-plat-500/30 rounded-xl hover:bg-plat-500/10">
-        <Plus size={16} className="inline mr-1" /> Registrar movimiento
-      </button>
-
-      {movements.length > 0 && (
-        <div className="glass-card p-4 space-y-2">
-          <h2 className="text-sm font-semibold text-dark-300 mb-2">Movimientos</h2>
-          {movements.map(m => (
-            <div key={m.id} className="flex items-center justify-between py-2 border-b border-dark-700/30 last:border-0">
-              <div>
-                <p className="text-sm text-dark-200 capitalize">{m.type === 'deposit' ? 'Depósito' : m.type === 'withdrawal' ? 'Retiro' : 'Valuación'}</p>
-                <p className="text-xs text-dark-500">{m.date}{m.notes ? ` · ${m.notes}` : ''}</p>
-              </div>
-              <span className={`mono text-sm ${m.type === 'withdrawal' ? 'text-danger' : 'text-emerald'}`}>
-                {m.type === 'withdrawal' ? '-' : '+'}{formatCurrency(m.amount)}
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
 
       <Modal isOpen={showModal} onClose={() => setShowModal(false)} title="Nuevo movimiento">
         <form onSubmit={handleMovement} className="space-y-4">
           <div>
-            <label className="block text-sm text-dark-400 mb-1.5">Tipo</label>
-            <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-dark-100 focus:outline-none focus:border-plat-500">
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">Tipo</label>
+            <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} className="input w-full">
               <option value="deposit">Depósito</option>
               <option value="withdrawal">Retiro</option>
               <option value="valuation">Valuación</option>
             </select>
           </div>
-          <div><label className="block text-sm text-dark-400 mb-1.5">{form.type === 'valuation' ? 'Nuevo valor' : 'Monto'}</label><input type="number" inputMode="numeric" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: e.target.value }))} className="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm mono text-dark-100 focus:outline-none focus:border-plat-500" /></div>
+          <div>
+            <label className="text-xs text-surface-400 font-medium block mb-1.5">{form.type === 'valuation' ? 'Nuevo valor' : 'Monto'}</label>
+            <input type="number" inputMode="numeric" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: e.target.value }))} className="input w-full mono" />
+          </div>
           {form.type !== 'valuation' && <AccountSelector accounts={accounts} selectedId={form.account_id} onChange={v => setForm(f => ({ ...f, account_id: v }))} label="Cuenta" />}
-          <button type="submit" className="w-full py-3 bg-plat-500 text-dark-900 font-bold rounded-xl">Registrar</button>
+          <button type="submit" className="btn-primary w-full cursor-pointer">Registrar</button>
         </form>
       </Modal>
     </div>
